@@ -65,7 +65,7 @@ def contact(root):
     return f"""  <section class="contact" id="contact">
     <div class="wrap">
       <p class="label reveal">04. <span>// контакты</span></p>
-      <p class="big reveal"><span class="av"><img src="{root}assets/me-avatar.webp" alt="" width="240" height="240"></span>Давайте<br>поработаем</p>
+      <p class="big reveal"><span class="av"><img src="{root}assets/me-avatar.webp?v={ver('assets/me-avatar.webp')}" alt="" width="240" height="240"></span>Давайте<br>поработаем</p>
       <p class="case-lead reveal">Опишите задачу в паре предложений — отвечу в течение дня, задам вопросы и назову цену и срок. Оценка бесплатная.</p>
       <div class="contact-row reveal">
         <hr>
@@ -267,7 +267,7 @@ def build_index():
   <section id="about">
     <div class="wrap about">
       <div class="photo tilt reveal">
-        <img src="assets/me.webp" alt="{NAME} — фото" width="800" height="1000" loading="lazy">
+        <img src="assets/me.webp?v={ver('assets/me.webp')}" alt="{NAME} — фото" width="800" height="1000" loading="lazy">
         <span class="glare"></span>
         <span class="tag">// {NAME_FIRST.lower()}, разработчик</span>
       </div>
