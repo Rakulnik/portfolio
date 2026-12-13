@@ -49,7 +49,7 @@ def header(root, home):
     lis = "\n".join(f'        <li><a href="{p}{h}"><small>{n}</small>// {t}</a></li>' for n, t, h in items)
     return f"""<header id="header">
   <div class="wrap bar">
-    <a class="logo" href="{p or '#top'}" aria-label="На главную">{NAME_FIRST}<b>.</b>{NAME_LAST}<span class="caret"></span></a>
+    <a class="logo" href="{p or '#top'}" aria-label="На главную"><b>~/</b>rakulnik<span class="caret"></span></a>
     <nav>
       <button class="burger" id="burger" aria-label="Меню" aria-expanded="false">☰</button>
       <ul id="menu">
@@ -65,7 +65,7 @@ def contact(root):
     return f"""  <section class="contact" id="contact">
     <div class="wrap">
       <p class="label reveal">04. <span>// контакты</span></p>
-      <p class="big reveal"><span class="av"><img src="{root}assets/me-avatar.webp?v={ver('assets/me-avatar.webp')}" alt="" width="240" height="240"></span>Давайте<br>поработаем</p>
+      <p class="big reveal">Давайте<br>поработаем</p>
       <p class="case-lead reveal">Опишите задачу в паре предложений — отвечу в течение дня, задам вопросы и назову цену и срок. Оценка бесплатная.</p>
       <div class="contact-row reveal">
         <hr>
