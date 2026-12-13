@@ -9,6 +9,12 @@ NAME_FIRST, NAME_LAST = "Вадим", "Владов"
 NAME = f"{NAME_FIRST} {NAME_LAST}"
 
 
+def ver(rel):
+    """Короткий хэш файла — чтобы браузер не показывал старую версию из кэша."""
+    import hashlib
+    return hashlib.md5((ROOT / rel).read_bytes()).hexdigest()[:8]
+
+
 def head(title, desc, root, extra=""):
     return f"""<!DOCTYPE html>
 <html lang="ru">
@@ -30,7 +36,7 @@ def head(title, desc, root, extra=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{root}site/style.css">
+<link rel="stylesheet" href="{root}site/style.css?v={ver('site/style.css')}">
 <script>if (sessionStorage.getItem("curtain")) document.documentElement.classList.add("arrive");</script>{extra}
 </head>
 <body>
@@ -81,8 +87,8 @@ def contact(root):
 
 
 def scripts(root):
-    return f"""<script src="{root}site/config.js"></script>
-<script src="{root}site/main.js"></script>
+    return f"""<script src="{root}site/config.js?v={ver('site/config.js')}"></script>
+<script src="{root}site/main.js?v={ver('site/main.js')}"></script>
 </body>
 </html>
 """
