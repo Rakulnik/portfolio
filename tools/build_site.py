@@ -273,9 +273,16 @@ def build_index():
       </div>
       <div class="reveal">
         <p class="label">00. <span>// обо мне</span></p>
-        <div class="code">
-          <div class="code-bar"><i></i><i></i><i></i><span>about_me.py</span></div>
-<pre><span class="l"><span class="k">class</span> <span class="f">Developer</span>:</span><span class="l">    name   = <span class="s">"{NAME}"</span></span><span class="l">    remote = <span class="k">True</span>  <span class="c"># работаю удалённо</span></span><span class="l">    stack  = [<span class="s">"Python"</span>, <span class="s">"aiogram"</span>, <span class="s">"JavaScript"</span>, <span class="s">"SQL"</span>]</span><span class="l"></span><span class="l">    <span class="k">def</span> <span class="f">how_i_work</span>(self):</span><span class="l">        <span class="k">return</span> [</span><span class="l">            <span class="s">"сначала вопросы — потом код"</span>,</span><span class="l">            <span class="s">"показываю прогресс каждые 1–2 дня"</span>,</span><span class="l">            <span class="s">"сдаю с инструкцией и тестами"</span>,</span><span class="l">        ]</span></pre>
+        <h2 class="bio-title">Делаю программы, которые экономят ваше&nbsp;время</h2>
+        <div class="bio">
+          <p>Привет! Я {NAME_FIRST}, разработчик на Python. Делаю Telegram-ботов, сайты и программы, которые берут рутину на себя: принимают заявки, собирают данные, считают и присылают отчёты.</p>
+          <p>Объясняю без сложных терминов. Сначала разбираюсь в вашей задаче, потом предлагаю простое решение и называю цену и срок. По ходу работы показываю, что уже готово, а в конце передаю всё с понятной инструкцией, чтобы вы могли пользоваться без меня.</p>
+        </div>
+        <ul class="bio-points">
+          <li><b>Понятно</b><span>говорю на вашем языке, без жаргона</span></li>
+          <li><b>Честно</b><span>цена и срок известны до начала работы</span></li>
+          <li><b>На связи</b><span>показываю прогресс каждые 1–2 дня</span></li>
+        </ul>
         </div>
       </div>
     </div>
