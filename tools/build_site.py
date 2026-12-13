@@ -49,7 +49,7 @@ def header(root, home):
     lis = "\n".join(f'        <li><a href="{p}{h}"><small>{n}</small>// {t}</a></li>' for n, t, h in items)
     return f"""<header id="header">
   <div class="wrap bar">
-    <a class="status" href="#contact"><span class="pulse"></span>принимаю заказы</a>
+    
     <nav>
       <button class="burger" id="burger" aria-label="Меню" aria-expanded="false">☰</button>
       <ul id="menu">
