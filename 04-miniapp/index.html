@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f4f0eb">
+  <title>Зерно и Пар — заказ кофе в Telegram</title>
+  <meta name="description" content="Демо Telegram Mini App: меню вымышленной кофейни «Зерно и Пар», корзина, промокод и оформление заказа на самовывоз или доставку.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23b0602a'/%3E%3Cellipse cx='32' cy='34' rx='14' ry='19' transform='rotate(28 32 34)' fill='%23fff3e6'/%3E%3Cpath d='M26 18c10 8 2 24 12 32' stroke='%23b0602a' stroke-width='3.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Единственный внешний скрипт — официальный SDK Telegram Mini Apps -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+
+  <!-- Описание проекта для десктопа (видно только в браузере на широком экране) -->
+  <aside class="showcase" aria-label="О проекте">
+    <p class="showcase__eyebrow">Telegram Mini App · демо</p>
+    <h2 class="showcase__title">Заказ кофе прямо в&nbsp;Telegram</h2>
+    <p class="showcase__text">Каталог, карточка товара с&nbsp;опциями, корзина с&nbsp;промокодом и&nbsp;оформление самовывоза или доставки. Внутри Telegram используются MainButton, BackButton, тема клиента и&nbsp;виброотклик.</p>
+    <ul class="showcase__list">
+      <li>Чистый HTML/CSS/JS, без сборки</li>
+      <li>Светлая и тёмная тема</li>
+      <li>Корзина сохраняется между сессиями</li>
+      <li>Заказ уходит боту через <code>sendData</code></li>
+    </ul>
+    <p class="showcase__hint">Попробуйте промокод <b>ДЕМО10</b>. «Зерно и Пар» — вымышленная кофейня.</p>
+  </aside>
+
+  <div class="app" id="app">
+    <div class="demo-banner" id="demoBanner" hidden>
+      <svg class="demo-banner__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.2 4.4 2.9 11.5c-1.2.5-1.2 1.2 0 1.6l4.7 1.5 1.8 5.6c.2.6.4.8.8.8.4 0 .6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.4-1.5Zm-11 10.3 8.3-7.6-6.9 8.6-.3 3.3-1.1-4.3Z" fill="currentColor"/></svg>
+      <span class="demo-banner__text">Демо: откройте в Telegram для полной версии</span>
+      <button type="button" class="demo-banner__close" id="demoBannerClose" data-action="banner-close" aria-label="Скрыть уведомление">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <main class="screens" id="screens">
+
+      <!-- ═════════ 1. Каталог ═════════ -->
+      <section class="screen" id="screenCatalog" data-screen="catalog" aria-labelledby="catalogTitle">
+        <header class="catalog-header">
+          <div class="brand">
+            <svg class="brand__logo" viewBox="0 0 48 48" aria-hidden="true">
+              <rect width="48" height="48" rx="14" class="brand__logo-bg"/>
+              <ellipse cx="24" cy="26" rx="10.5" ry="14.5" transform="rotate(28 24 26)" fill="#fff3e6"/>
+              <path d="M19.5 14c8 6 1.5 18 9 24" stroke="#b0602a" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+              <path d="M33 8c-2 2 2 3 0 6M37.5 9.5c-1.5 1.6 1.6 2.4 0 4.6" stroke="#fff3e6" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".85"/>
+            </svg>
+            <div>
+              <h1 class="brand__name screen-title" id="catalogTitle" tabindex="-1">Зерно и Пар</h1>
+              <p class="brand__tagline" id="shopTagline">Кофейня · самовывоз и доставка</p>
+            </div>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="icon-btn browser-only" id="themeToggle" data-action="theme-toggle" aria-label="Включить тёмную тему">
+              <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+              <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+            <button type="button" class="icon-btn cart-btn" id="headerCartBtn" data-action="go-cart" aria-label="Корзина, пусто">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14l-1.2 10.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 7Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 10V6a3 3 0 0 1 6 0v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <span class="cart-btn__badge" id="headerCartCount" hidden>0</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="catalog-sticky">
+          <div class="search">
+            <label for="searchInput" class="visually-hidden">Поиск по меню</label>
+            <svg class="search__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <input class="search__input" id="searchInput" type="search" placeholder="Найти латте, сырники…" autocomplete="off" enterkeyhint="search">
+            <button type="button" class="search__clear" id="searchClear" data-action="search-clear" aria-label="Очистить поиск" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+          <nav class="chips" id="chips" aria-label="Категории меню"></nav>
+        </div>
+
+        <div class="promo-card" id="promoCard">
+          <div>
+            <p class="promo-card__title">−10% на первый заказ</p>
+            <p class="promo-card__text">Промокод <b>ДЕМО10</b> в корзине</p>
+          </div>
+          <svg class="promo-card__art" viewBox="0 0 80 64" aria-hidden="true">
+            <ellipse cx="44" cy="56" rx="30" ry="6" fill="rgba(0,0,0,.12)"/>
+            <path d="M20 22h44c0 20-8 32-22 32S20 42 20 22Z" fill="#fff"/>
+            <path d="M62 28c9-2 13 5 10 10s-8 6-12 5" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+            <ellipse cx="42" cy="22" rx="22" ry="5.5" fill="#f1e4d6"/>
+            <ellipse cx="42" cy="22.6" rx="18.5" ry="4" fill="#a8663c"/>
+            <path d="M34 12c-3-3 3-5 0-9M42 11c-3-4 3-6 0-10M50 12c-3-3 3-5 0-9" stroke="rgba(255,255,255,.75)" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <div class="catalog-list" id="catalogList"></div>
+
+        <footer class="app-footer">
+          <p>«Зерно и Пар» — вымышленная кофейня. Демо-проект для портфолио: заказы никуда не передаются.</p>
+        </footer>
+      </section>
+
+      <!-- ═════════ 3. Корзина ═════════ -->
+      <section class="screen" id="screenCart" data-screen="cart" aria-labelledby="cartTitle" hidden>
+        <header class="screen-header">
+          <button type="button" class="icon-btn back-btn" data-action="go-back" aria-label="Назад">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <h2 class="screen-header__title screen-title" id="cartTitle" tabindex="-1">Корзина</h2>
+          <button type="button" class="text-btn" id="cartClear" data-action="cart-clear">Очистить</button>
+        </header>
+
+        <div class="empty" id="cartEmpty" hidden>
+          <svg class="empty__art" viewBox="0 0 120 120" aria-hidden="true">
+            <circle cx="60" cy="60" r="48" class="empty__bg"/>
+            <ellipse cx="60" cy="92" rx="34" ry="7" fill="rgba(0,0,0,.08)"/>
+            <path d="M34 46h52c0 26-10 44-26 44S34 72 34 46Z" fill="#fff"/>
+            <path d="M84 52c11-2 16 6 12 12s-10 8-15 7" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+            <ellipse cx="60" cy="46" rx="26" ry="6.5" fill="#efe6dc"/>
+            <path d="M52 64c2 2 6 2 8 0M68 64c2 2 6 2 8 0" stroke="#c9a88a" stroke-width="2" fill="none" stroke-linecap="round" transform="translate(-6 0)"/>
+          </svg>
+          <p class="empty__title">В корзине пока пусто</p>
+          <p class="empty__text">Загляните в меню — у нас свежая обжарка и сырники до 12:00</p>
+          <button type="button" class="btn btn--tonal" data-action="go-menu">Перейти в меню</button>
+        </div>
+
+        <div id="cartContent">
+          <ul class="cart-list" id="cartList" aria-label="Товары в корзине"></ul>
+
+          <div class="panel promo">
+            <label class="promo__label" for="promoInput">Промокод</label>
+            <div class="promo__row">
+              <input class="input" id="promoInput" type="text" placeholder="Например, ДЕМО10" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done" aria-describedby="promoMsg">
+              <button type="button" class="btn btn--tonal" id="promoApply" data-action="promo-apply">Применить</button>
+            </div>
+            <p class="promo__msg" id="promoMsg" role="status" aria-live="polite"></p>
+          </div>
+
+          <dl class="panel totals">
+            <div class="totals__row"><dt>Товары, <span id="cartCountText">0 товаров</span></dt><dd id="cartSubtotal">0 ₽</dd></div>
+            <div class="totals__row totals__row--discount" id="cartDiscountRow" hidden><dt>Скидка по промокоду</dt><dd id="cartDiscount">0 ₽</dd></div>
+            <div class="totals__row totals__row--total"><dt>Итого</dt><dd id="cartTotal">0 ₽</dd></div>
+          </dl>
+          <p class="note">Стоимость доставки посчитаем на следующем шаге. Бесплатно — от 1&nbsp;500&nbsp;₽.</p>
+        </div>
+      </section>
+
+      <!-- ═════════ 4. Оформление ═════════ -->
+      <section class="screen" id="screenCheckout" data-screen="checkout" aria-labelledby="checkoutTitle" hidden>
+        <header class="screen-header">
+          <button type="button" class="icon-btn back-btn" data-action="go-back" aria-label="Назад">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <h2 class="screen-header__title screen-title" id="checkoutTitle" tabindex="-1">Оформление</h2>
+          <span class="screen-header__spacer" aria-hidden="true"></span>
+        </header>
+
+        <form id="checkoutForm" class="checkout" novalidate>
+          <fieldset class="panel">
+            <legend class="panel__title">Способ получения</legend>
+            <div class="segmented segmented--2">
+              <label class="segmented__item">
+                <input type="radio" name="method" value="pickup" id="methodPickup" checked>
+                <span>Самовывоз</span>
+              </label>
+              <label class="segmented__item">
+                <input type="radio" name="method" value="delivery" id="methodDelivery">
+                <span>Доставка</span>
+              </label>
+            </div>
+
+            <div id="pickupBlock" class="reveal">
+              <fieldset class="subfield" aria-describedby="err-point">
+                <legend class="field__label">Кофейня</legend>
+                <div class="points" id="pickupPoints"></div>
+                <p class="field-error" id="err-point" hidden></p>
+              </fieldset>
+
+              <fieldset class="subfield" aria-describedby="err-time">
+                <legend class="field__label">Когда забрать</legend>
+                <div class="segmented segmented--2">
+                  <label class="segmented__item">
+                    <input type="radio" name="timeMode" value="asap" id="timeAsap" checked>
+                    <span>Как можно скорее</span>
+                  </label>
+                  <label class="segmented__item">
+                    <input type="radio" name="timeMode" value="scheduled" id="timeScheduled">
+                    <span>К времени</span>
+                  </label>
+                </div>
+                <div class="field field--time" id="timeField" hidden>
+                  <label class="field__label" for="timeInput">Время (08:00–21:30)</label>
+                  <input class="input" type="time" id="timeInput" name="time" min="08:00" max="21:30" step="900" aria-describedby="err-time">
+                </div>
+                <p class="field-error" id="err-time" hidden></p>
+                <p class="field__hint" id="asapHint">Приготовим за 10–15 минут</p>
+              </fieldset>
+            </div>
+
+            <div id="deliveryBlock" class="reveal" hidden>
+              <div class="field">
+                <label class="field__label" for="addressInput">Адрес доставки</label>
+                <input class="input" type="text" id="addressInput" name="address" autocomplete="street-address" placeholder="Улица, дом, квартира, подъезд" aria-describedby="err-address deliveryHint">
+                <p class="field-error" id="err-address" hidden></p>
+              </div>
+              <div class="delivery-hint" id="deliveryHint">
+                <div class="delivery-hint__text" id="deliveryHintText">Доставка 150 ₽, бесплатно от 1 500 ₽</div>
+                <div class="progress" aria-hidden="true"><div class="progress__bar" id="deliveryProgress"></div></div>
+              </div>
+            </div>
+            <p class="field-error" id="err-method" hidden></p>
+          </fieldset>
+
+          <fieldset class="panel">
+            <legend class="panel__title">Контакты</legend>
+            <div class="field">
+              <label class="field__label" for="nameInput">Имя</label>
+              <input class="input" type="text" id="nameInput" name="name" autocomplete="given-name" placeholder="Как к вам обращаться" maxlength="40" aria-describedby="err-name">
+              <p class="field-error" id="err-name" hidden></p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="phoneInput">Телефон</label>
+              <input class="input" type="tel" id="phoneInput" name="phone" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" aria-describedby="err-phone">
+              <p class="field-error" id="err-phone" hidden></p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="commentInput">Комментарий <span class="field__optional">— необязательно</span></label>
+              <textarea class="input input--area" id="commentInput" name="comment" rows="2" maxlength="300" placeholder="Например: без сахара, позвонить за 5 минут" aria-describedby="err-comment commentCount"></textarea>
+              <div class="field__meta"><p class="field-error" id="err-comment" hidden></p><span class="field__counter" id="commentCount">0/300</span></div>
+            </div>
+          </fieldset>
+
+          <fieldset class="panel" aria-describedby="err-pay">
+            <legend class="panel__title">Оплата</legend>
+            <div class="radio-list">
+              <label class="radio-row">
+                <input type="radio" name="pay" value="cash" id="payCash" checked>
+                <span class="radio-row__box">
+                  <span class="radio-row__dot" aria-hidden="true"></span>
+                  <span class="radio-row__text">При получении<small>Картой или наличными</small></span>
+                </span>
+              </label>
+              <label class="radio-row">
+                <input type="radio" name="pay" value="card" id="payCard">
+                <span class="radio-row__box">
+                  <span class="radio-row__dot" aria-hidden="true"></span>
+                  <span class="radio-row__text">Картой онлайн <em class="tag">демо</em><small>В демо оплата не проводится</small></span>
+                </span>
+              </label>
+            </div>
+            <p class="field-error" id="err-pay" hidden></p>
+          </fieldset>
+
+          <dl class="panel totals">
+            <div class="totals__row"><dt>Товары, <span id="coCountText">0 товаров</span></dt><dd id="coSubtotal">0 ₽</dd></div>
+            <div class="totals__row totals__row--discount" id="coDiscountRow" hidden><dt>Скидка по промокоду</dt><dd id="coDiscount">0 ₽</dd></div>
+            <div class="totals__row" id="coDeliveryRow" hidden><dt>Доставка</dt><dd id="coDelivery">0 ₽</dd></div>
+            <div class="totals__row totals__row--total"><dt>К оплате</dt><dd id="coTotal">0 ₽</dd></div>
+          </dl>
+          <p class="note">Нажимая «Отправить заказ», вы соглашаетесь, что это демо и кофе не приедет :)</p>
+        </form>
+      </section>
+
+      <!-- ═════════ 5. Успех ═════════ -->
+      <section class="screen screen--center" id="screenSuccess" data-screen="success" aria-labelledby="successTitle" hidden>
+        <div class="success">
+          <svg class="success__icon" viewBox="0 0 96 96" aria-hidden="true">
+            <circle cx="48" cy="48" r="44" class="success__circle"/>
+            <path d="M30 49l12 12 24-26" class="success__check"/>
+          </svg>
+          <h2 class="success__title screen-title" id="successTitle" tabindex="-1">Заказ принят!</h2>
+          <p class="success__order">Номер заказа <b id="successOrderNo">—</b></p>
+          <p class="success__text" id="successText"></p>
+
+          <div class="panel success__summary">
+            <ul class="summary-list" id="successItems"></ul>
+            <dl class="totals totals--flat" id="successTotals"></dl>
+          </div>
+
+          <details class="panel json" id="successJsonWrap">
+            <summary>Данные, которые получит бот (JSON)</summary>
+            <pre class="json__pre" id="successJson"></pre>
+          </details>
+          <p class="note" id="successNote"></p>
+
+          <button type="button" class="btn btn--primary btn--block" id="successHome" data-action="go-home">Вернуться в меню</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Своя «MainButton» для обычного браузера -->
+    <div class="bottom-bar" id="bottomBar" hidden>
+      <button type="button" class="btn btn--primary btn--block bottom-bar__btn" id="bottomBtn" data-action="main">
+        <span id="bottomBtnLabel">Корзина</span>
+        <span class="bottom-bar__meta" id="bottomBtnMeta"></span>
+      </button>
+    </div>
+
+    <!-- ═════════ 2. Карточка товара (bottom sheet) ═════════ -->
+    <div class="sheet-backdrop" id="sheetBackdrop" data-action="sheet-close" hidden></div>
+    <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+      <div class="sheet__handle" aria-hidden="true"></div>
+      <button type="button" class="icon-btn sheet__close" id="sheetClose" data-action="sheet-close" aria-label="Закрыть">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+      <div class="sheet__body" id="sheetBody">
+        <div class="sheet__illo" id="sheetIllo"></div>
+        <h2 class="sheet__title" id="sheetTitle"></h2>
+        <p class="sheet__meta" id="sheetMeta"></p>
+        <p class="sheet__desc" id="sheetDesc"></p>
+        <div class="sheet__options" id="sheetOptions"></div>
+      </div>
+      <div class="sheet__footer">
+        <div class="stepper stepper--lg" role="group" aria-label="Количество">
+          <button type="button" class="stepper__btn" id="sheetDec" data-action="sheet-dec" aria-label="Уменьшить количество">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+          </button>
+          <span class="stepper__qty" id="sheetQty" aria-live="polite">1</span>
+          <button type="button" class="stepper__btn" id="sheetInc" data-action="sheet-inc" aria-label="Увеличить количество">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <button type="button" class="btn btn--primary sheet__add" id="sheetAddBtn" data-action="sheet-add">
+          <span>Добавить</span><span class="sheet__price" id="sheetPrice">0 ₽</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/logic.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

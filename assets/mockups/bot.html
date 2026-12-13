@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Bot mockup</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1280px; height: 800px; font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: radial-gradient(circle at 20% 10%, #2b5876 0%, #1b2735 55%, #121a24 100%);
+         display: flex; align-items: center; justify-content: center; gap: 56px; overflow: hidden; }
+  .phone { width: 360px; height: 720px; background: #0e1621; border-radius: 38px; padding: 10px;
+           box-shadow: 0 30px 80px rgba(0,0,0,.55), inset 0 0 0 2px #2a3646; }
+  .screen { height: 100%; border-radius: 30px; overflow: hidden; display: flex; flex-direction: column;
+            background: #0e1621 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='1.5' fill='%23ffffff10'/%3E%3C/svg%3E"); }
+  .top { background: #17212b; padding: 14px 16px; display: flex; align-items: center; gap: 12px; color: #fff; }
+  .ava { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg,#f6a04d,#e0533d);
+         display: grid; place-items: center; font-weight: 700; font-size: 18px; }
+  .top b { display: block; font-size: 15px; } .top small { color: #6c7883; font-size: 12px; }
+  .chat { flex: 1; min-height: 0; overflow: hidden; padding: 12px 10px; display: flex; flex-direction: column; gap: 6px; justify-content: flex-end; }
+  .msg { max-width: 86%; padding: 8px 11px; border-radius: 14px; font-size: 13.5px; line-height: 1.4; color: #f5f5f5; }
+  .bot { background: #182533; align-self: flex-start; border-bottom-left-radius: 4px; }
+  .me  { background: #2b5278; align-self: flex-end; border-bottom-right-radius: 4px; }
+  .kb { display: grid; gap: 4px; margin-top: 2px; max-width: 86%; }
+  .kb.c2 { grid-template-columns: 1fr 1fr; } .kb.c4 { grid-template-columns: repeat(4, 1fr); }
+  .kb span { background: rgba(43,82,120,.55); color: #fff; font-size: 12.5px; text-align: center;
+             padding: 8px 4px; border-radius: 8px; }
+  .kb span.on { background: #4c8bc7; }
+  .kb span.off { opacity: .45; }
+  .reply { background: #17212b; padding: 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .reply span { background: #232e3c; color: #fff; text-align: center; font-size: 12.5px; padding: 9px 4px; border-radius: 8px; }
+  .caption { position: absolute; bottom: 26px; left: 0; right: 0; text-align: center; color: #9fb3c8; font-size: 15px; letter-spacing: .3px; }
+  .label { text-align: center; color: #cfe0f1; font-size: 15px; font-weight: 600; margin-bottom: 14px; }
+  .doc { display: flex; gap: 10px; align-items: center; }
+  .doc i { width: 38px; height: 38px; border-radius: 50%; background: #4c8bc7; display: grid; place-items: center; font-style: normal; }
+</style>
+</head>
+<body>
+  <div>
+    <div class="label">Клиент записывается</div>
+    <div class="phone"><div class="screen">
+      <div class="top"><div class="ava">Л</div><div><b>Барбершоп «Лезвие»</b><small>бот</small></div></div>
+      <div class="chat">
+        <div class="msg me">📅 Записаться</div>
+        <div class="msg bot">💈 <b>Мужская стрижка</b> — 1500 ₽, 60 мин<br>👤 Мастер: Денис<br>🗓 Ср, 16.12<br><br>Свободное время на <b>Ср, 16.12</b>:</div>
+        <div class="kb c4">
+          <span>10:00</span><span>11:00</span><span>11:30</span><span>12:00</span>
+          <span>14:30</span><span class="on">15:00</span><span>15:30</span><span>17:00</span>
+          <span>18:30</span><span>19:00</span><span>19:30</span><span>20:00</span>
+        </div>
+        <div class="kb"><span>◀ Другой день</span></div>
+        <div class="msg bot">Проверьте запись:<br><br>💈 <b>Мужская стрижка</b> — 1500 ₽<br>👤 Мастер: Денис<br>🗓 Ср, 16.12 в 15:00<br>📞 +7 (900) 123-45-67</div>
+        <div class="kb c2"><span class="on">✅ Подтвердить</span><span>✖ Отмена</span></div>
+        <div class="msg bot">✅ <b>Вы записаны!</b><br>Напомню о визите за 2 часа.</div>
+      </div>
+      <div class="reply"><span>📅 Записаться</span><span>🗒 Мои записи</span><span>💈 Услуги и цены</span><span>📍 Контакты</span></div>
+    </div></div>
+  </div>
+
+  <div>
+    <div class="label">Владелец управляет</div>
+    <div class="phone"><div class="screen">
+      <div class="top"><div class="ava">Л</div><div><b>Барбершоп «Лезвие»</b><small>бот · админ</small></div></div>
+      <div class="chat">
+        <div class="msg bot">🆕 <b>Новая запись</b><br><br>🗓 <b>Ср, 16.12 в 15:00</b><br>💈 Мужская стрижка — 1500 ₽<br>👤 Мастер: Денис<br>📞 Иван Петров, +7 (900) 123-45-67</div>
+        <div class="msg me">/admin</div>
+        <div class="msg bot">📊 <b>Статистика за 12.2026</b><br><br>Записей всего: <b>148</b><br>✅ Прошли: 96 на 151 300 ₽<br>🗓 Впереди: 41 на 63 900 ₽<br>❌ Отмены: 11 (7%)<br><br><b>Загрузка мастеров:</b><br>&nbsp;&nbsp;Денис — 53<br>&nbsp;&nbsp;Артём — 48<br>&nbsp;&nbsp;Игорь — 36</div>
+        <div class="kb c2"><span>📋 Сегодня</span><span>📋 Завтра</span></div>
+        <div class="kb"><span class="on">📊 Статистика за месяц</span><span>📥 Выгрузка в Excel</span><span>📣 Рассылка</span></div>
+        <div class="msg bot doc"><i>📄</i><div>zapisi_2026-12-16.xlsx<br><small style="color:#6c7883">Записи ±30 дней: 152 шт.</small></div></div>
+      </div>
+    </div></div>
+  </div>
+</body>
+</html>

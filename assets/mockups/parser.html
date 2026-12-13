@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Parser mockup</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1280px; height: 800px; overflow: hidden; font-family: "Segoe UI", Roboto, sans-serif;
+         background: linear-gradient(135deg, #0f3d2e 0%, #14532d 45%, #0b2a20 100%); position: relative; }
+  .term { position: absolute; left: 50px; top: 70px; width: 520px; background: #0d1117; border-radius: 12px;
+          box-shadow: 0 30px 70px rgba(0,0,0,.5); overflow: hidden; z-index: 2; }
+  .bar { height: 34px; background: #161b22; display: flex; align-items: center; gap: 7px; padding: 0 14px; }
+  .bar i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+  .bar span { color: #8b949e; font-size: 12px; margin-left: 10px; }
+  pre { font: 13px/1.65 Consolas, "Cascadia Mono", monospace; color: #c9d1d9; padding: 16px 18px; white-space: pre-wrap; }
+  .g { color: #7ee787; } .y { color: #e3b341; } .b { color: #79c0ff; } .d { color: #6e7681; }
+  .xl { position: absolute; right: 40px; top: 190px; width: 650px; background: #fff; border-radius: 10px;
+        box-shadow: 0 30px 80px rgba(0,0,0,.55); overflow: hidden; z-index: 1; }
+  .xlbar { height: 40px; background: #1f7244; color: #fff; display: flex; align-items: center; padding: 0 16px; font-size: 13px; gap: 10px; }
+  .xlbar b { font-weight: 600; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+  th { background: #1F4E78; color: #fff; font-weight: 600; padding: 8px 8px; text-align: left; border-right: 1px solid #2d6095; }
+  td { padding: 6.5px 8px; border-bottom: 1px solid #e3e7eb; border-right: 1px solid #eef1f4; color: #1f2933; white-space: nowrap; }
+  tr:nth-child(even) td { background: #f7f9fb; }
+  td.n { text-align: right; font-variant-numeric: tabular-nums; }
+  td.s { color: #d29b00; letter-spacing: 1px; }
+  td a { color: #0b62c4; text-decoration: underline; }
+  .rn { background: #f1f3f5 !important; color: #8a939c; text-align: center; width: 34px; }
+  .tabs { display: flex; gap: 2px; background: #f1f3f5; padding: 6px 10px 0; border-top: 1px solid #dfe3e7; }
+  .tabs span { font-size: 12px; padding: 6px 14px; background: #e4e8ec; border-radius: 6px 6px 0 0; color: #4a5560; }
+  .tabs span.on { background: #fff; color: #1f7244; font-weight: 600; border-bottom: 2px solid #1f7244; }
+  .caption { position: absolute; bottom: 30px; left: 0; right: 0; text-align: center; color: #b7e4c7; font-size: 15px; }
+  .stat { position: absolute; left: 50px; top: 420px; display: flex; gap: 14px; z-index: 2; }
+  .stat div { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15); border-radius: 12px;
+              padding: 14px 18px; color: #fff; min-width: 120px; backdrop-filter: blur(6px); }
+  .stat b { display: block; font-size: 26px; } .stat small { color: #b7e4c7; font-size: 12px; }
+</style>
+</head>
+<body>
+  <div class="term">
+    <div class="bar"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i><span>python parser.py --workers 10</span></div>
+<pre><span class="d">17:29:18</span> <span class="b">INFO</span> Страница 1: найдено 20 товаров
+<span class="d">17:29:18</span> <span class="b">INFO</span> Страница 2: найдено 20 товаров
+<span class="d">  …</span>
+<span class="d">17:29:39</span> <span class="b">INFO</span> Страница 50: найдено 20 товаров
+<span class="d">17:29:44</span> <span class="b">INFO</span> Карточки: 500/1000
+<span class="d">17:30:01</span> <span class="b">INFO</span> Карточки: 1000/1000
+<span class="d">17:30:02</span> <span class="g">INFO Готово: 1000 товаров за 44.3 с</span>
+<span class="g">     → books.xlsx / books.csv / books.json</span></pre>
+  </div>
+  <div class="stat">
+    <div><b>1000</b><small>товаров</small></div>
+    <div><b>44 с</b><small>время сбора</small></div>
+    <div><b>50</b><small>категорий</small></div>
+  </div>
+
+  <div class="xl">
+    <div class="xlbar"><b>books.xlsx</b> — Excel</div>
+    <table>
+      <tr><th class="rn"></th><th>Название</th><th>Категория</th><th>Цена, £</th><th>Рейтинг</th><th>В наличии</th><th>Ссылка</th></tr>
+      <tr><td class="rn">2</td><td>The Story of Art</td><td>Art</td><td class="n">41.14</td><td class="s">★★★★</td><td class="n">7</td><td><a>открыть</a></td></tr>
+      <tr><td class="rn">3</td><td>Luis Paints the World</td><td>Childrens</td><td class="n">53.95</td><td class="s">★★★</td><td class="n">14</td><td><a>открыть</a></td></tr>
+      <tr><td class="rn">4</td><td>Little Women (Little Women #1)</td><td>Classics</td><td class="n">28.07</td><td class="s">★★★★</td><td class="n">4</td><td><a>открыть</a></td></tr>
+      <tr><td class="rn">5</td><td>City of Bones (The Mortal Instr…</td><td>Default</td><td class="n">43.28</td><td class="s">★</td><td class="n">14</td><td><a>открыть</a></td></tr>
+      <tr><td class="rn">6</td><td>The 7 Habits of Highly Effective…</td><td>Default</td><td class="n">33.17</td><td class="s">★★★★</td><td class="n">7</td><td><a>открыть</a></td></tr>
+      <tr><td class="rn">7</td><td>The Sound Of Love</td><td>Default</td><td class="n">57.84</td><td class="s">★★★★★</td><td class="n">6</td><td><a>открыть</a></td></tr>
+      <tr><td class="rn">8</td><td>Harry Potter and the Order of t…</td><td>Fantasy</td><td class="n">31.63</td><td class="s">★★★★</td><td class="n">4</td><td><a>открыть</a></td></tr>
+      <tr><td class="rn">9</td><td>Big Little Lies</td><td>Fiction</td><td class="n">22.11</td><td class="s">★</td><td class="n">3</td><td><a>открыть</a></td></tr>
+      <tr><td class="rn">10</td><td>The Catcher in the Rye</td><td>Add a comment</td><td class="n">24.55</td><td class="s">★</td><td class="n">3</td><td><a>открыть</a></td></tr>
+      <tr><td class="rn">11</td><td>Logan Kade (Fallen Crest High…</td><td>Academic</td><td class="n">13.12</td><td class="s">★★</td><td class="n">5</td><td><a>открыть</a></td></tr>
+    </table>
+    <div class="tabs"><span class="on">Товары</span><span>Сводка</span></div>
+  </div>
+  <div class="caption">Парсер каталога → Excel / CSV / JSON · Python · многопоточность · повторы при сбоях</div>
+</body>
+</html>

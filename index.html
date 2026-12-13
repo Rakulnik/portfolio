@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Артём Волков — Python-разработчик: боты, сайты, парсеры</title>
+<meta name="description" content="Telegram-боты, Mini Apps, сайты, CRM и парсеры для малого бизнеса. Портфолио с живыми демо, фиксированная цена, 14 дней бесплатных правок.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Артём Волков — Python-разработчик: боты, сайты, парсеры">
+<meta property="og:description" content="Telegram-боты, Mini Apps, сайты, CRM и парсеры для малого бизнеса. Портфолио с живыми демо, фиксированная цена, 14 дней бесплатных правок.">
+<meta property="og:image" content="https://rakulnik.github.io/portfolio/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0c11">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site/style.css">
+<script>if (sessionStorage.getItem("curtain")) document.documentElement.classList.add("arrive");</script>
+</head>
+<body>
+
+<div class="preloader" aria-hidden="true"><div class="hello" id="hello">Привет</div></div>
+<header id="header">
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="На главную">Артём<b>.</b>Волков<span class="caret"></span></a>
+    <nav>
+      <button class="burger" id="burger" aria-label="Меню" aria-expanded="false">☰</button>
+      <ul id="menu">
+        <li><a href="#works"><small>01</small>// работы</a></li>
+        <li><a href="#process"><small>02</small>// как работаю</a></li>
+        <li><a href="#services"><small>03</small>// услуги</a></li>
+        <li><a href="#contact"><small>04</small>// контакты</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" id="hero" style="padding:0">
+    <div class="scene" aria-hidden="true">
+      <div class="orb"></div>
+      <div class="cube-wrap c1"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="cube-wrap c2"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="cube-wrap c3"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="cube-wrap c4"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    </div>
+    <div class="wrap hero-in">
+      <p class="hi" id="typed" data-text="> привет, я"></p>
+      <h1 class="name"><span class="ln"><span>Артём</span></span><span class="ln"><span>Волков</span></span></h1>
+      <p class="role"><b>Python-разработчик</b> &nbsp;·&nbsp; Telegram-боты &nbsp;·&nbsp; сайты &nbsp;·&nbsp; автоматизация</p>
+      <div class="hero-cta">
+        <a class="btn accent magnetic" href="#works"><span>Смотреть работы</span> ↓</a>
+        <a class="btn magnetic" data-telegram href="#contact"><span>Написать в Telegram</span></a>
+      </div>
+    </div>
+    <span class="scroll-hint" aria-hidden="true"></span>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="track" id="track"><span>Telegram-боты</span><span><em>✦</em> Парсеры</span><span>Сайты</span><span><em>✦</em> Mini Apps</span><span>CRM</span><span><em>✦</em> Автоматизация</span></div>
+  </div>
+
+  <section id="about">
+    <div class="wrap about">
+      <div class="photo tilt reveal">
+        <!-- заглушка вместо фото: замените на <img src="assets/me.jpg" alt="..."> -->
+        <svg viewBox="0 0 400 500" aria-hidden="true">
+          <defs>
+            <radialGradient id="g1" cx="70%" cy="20%" r="70%"><stop offset="0" stop-color="#ff8a3d" stop-opacity=".55"/><stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/></radialGradient>
+            <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4256"/><stop offset="1" stop-color="#1a1e29"/></linearGradient>
+          </defs>
+          <rect width="400" height="500" fill="url(#g1)"/>
+          <circle cx="200" cy="200" r="78" fill="url(#g2)"/>
+          <path d="M60 500c10-120 70-190 140-190s130 70 140 190z" fill="url(#g2)"/>
+        </svg>
+        <span class="glare"></span>
+        <span class="tag">здесь будет ваше фото</span>
+      </div>
+      <div class="reveal">
+        <p class="label">00. <span>// обо мне</span></p>
+        <div class="code">
+          <div class="code-bar"><i></i><i></i><i></i><span>about_me.py</span></div>
+<pre><span class="l"><span class="k">class</span> <span class="f">Developer</span>:</span><span class="l">    name  = <span class="s">"Артём Волков"</span></span><span class="l">    city  = <span class="s">"Москва"</span>  <span class="c"># работаю удалённо</span></span><span class="l">    stack = [<span class="s">"Python"</span>, <span class="s">"aiogram"</span>, <span class="s">"JavaScript"</span>, <span class="s">"SQL"</span>]</span><span class="l"></span><span class="l">    <span class="k">def</span> <span class="f">how_i_work</span>(self):</span><span class="l">        <span class="k">return</span> [</span><span class="l">            <span class="s">"сначала вопросы — потом код"</span>,</span><span class="l">            <span class="s">"показываю прогресс каждые 1–2 дня"</span>,</span><span class="l">            <span class="s">"сдаю с инструкцией и тестами"</span>,</span><span class="l">        ]</span></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="works">
+    <div class="wrap">
+      <p class="label reveal">01. <span>// работы</span></p>
+      <h2 class="reveal">Избранные проекты</h2>
+      <div class="works">
+        <a class="work reveal" href="work/bot.html" data-curtain="Бот онлайн-записи">
+          <div class="frame tilt"><img src="assets/video/bot-poster.webp" data-anim="assets/video/bot.webp" alt="Бот онлайн-записи" loading="lazy" width="960" height="660"><span class="glare"></span><span class="open">смотреть кейс →</span></div>
+          <h3>Бот онлайн-записи</h3>
+          <p class="desc">Клиенты записываются сами 24/7, получают напоминания, а владелец видит расписание и статистику.</p>
+          <div class="meta"><span><b>Telegram-бот</b> · aiogram · SQLite</span><span>01</span></div>
+        </a>
+        <a class="work reveal" href="work/miniapp.html" data-curtain="Магазин в Telegram">
+          <div class="frame tilt"><img src="assets/video/miniapp-poster.webp" data-anim="assets/video/miniapp.webp" alt="Магазин в Telegram" loading="lazy" width="960" height="660"><span class="live">живое демо</span><span class="glare"></span><span class="open">смотреть кейс →</span></div>
+          <h3>Магазин в Telegram</h3>
+          <p class="desc">Кофейня принимает заказы прямо в Telegram: каталог, корзина, промокод, самовывоз и доставка.</p>
+          <div class="meta"><span><b>Telegram Mini App</b> · WebApp API · JS</span><span>02</span></div>
+        </a>
+        <a class="work reveal" href="work/crm.html" data-curtain="CRM для заявок">
+          <div class="frame tilt"><img src="assets/video/crm-poster.webp" data-anim="assets/video/crm.webp" alt="CRM для заявок" loading="lazy" width="960" height="660"><span class="live">живое демо</span><span class="glare"></span><span class="open">смотреть кейс →</span></div>
+          <h3>CRM для заявок</h3>
+          <p class="desc">Все заявки в одном месте: дашборд, таблица с фильтрами и воронка с перетаскиванием.</p>
+          <div class="meta"><span><b>Веб-приложение</b> · графики · канбан</span><span>03</span></div>
+        </a>
+        <a class="work reveal" href="work/landing.html" data-curtain="Лендинг с калькулятором">
+          <div class="frame tilt"><img src="assets/video/landing-poster.webp" data-anim="assets/video/landing.webp" alt="Лендинг с калькулятором" loading="lazy" width="960" height="660"><span class="live">живое демо</span><span class="glare"></span><span class="open">смотреть кейс →</span></div>
+          <h3>Лендинг с калькулятором</h3>
+          <p class="desc">Посетитель сам считает стоимость и отправляет расчёт, а заявка приходит менеджеру в Telegram.</p>
+          <div class="meta"><span><b>Сайт</b> · калькулятор · заявки в TG</span><span>04</span></div>
+        </a>
+        <a class="work reveal" href="work/parser.html" data-curtain="Парсер и мониторинг цен">
+          <div class="frame tilt"><img src="assets/video/parser-poster.webp" data-anim="assets/video/parser.webp" alt="Парсер и мониторинг цен" loading="lazy" width="960" height="660"><span class="glare"></span><span class="open">смотреть кейс →</span></div>
+          <h3>Парсер и мониторинг цен</h3>
+          <p class="desc">Собирает каталог в Excel и каждый день присылает в Telegram, что подешевело, подорожало или закончилось.</p>
+          <div class="meta"><span><b>Парсинг данных</b> · Python · Excel · Telegram</span><span>05</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <p class="label reveal">02. <span>// как работаю</span></p>
+      <h2 class="reveal">От задачи до запуска</h2>
+      <div class="steps">
+        <div class="step reveal"><span class="n">01</span><h3>Обсуждаем задачу</h3><p>Вы описываете, что нужно, я задаю уточняющие вопросы и предлагаю решение.</p><span class="when">→ в тот же день</span></div>
+        <div class="step reveal"><span class="n">02</span><h3>Фиксируем цену</h3><p>Согласуем список функций, срок и стоимость. Цена дальше не меняется.</p><span class="when">→ бесплатно</span></div>
+        <div class="step reveal"><span class="n">03</span><h3>Разработка</h3><p>Показываю промежуточный результат каждые 1–2 дня — можно поправить курс.</p><span class="when">→ по графику</span></div>
+        <div class="step reveal"><span class="n">04</span><h3>Сдача и запуск</h3><p>Помогаю запустить, передаю код и инструкцию. Мелкие правки после сдачи — бесплатно.</p><span class="when">→ 14 дней правок</span></div>
+      </div>
+      <div class="promise reveal">
+        <span><b>✓</b> цена фиксируется до начала</span>
+        <span><b>✓</b> оплата через безопасную сделку или частями</span>
+        <span><b>✓</b> код и инструкция остаются у вас</span>
+        <span><b>✓</b> 14 дней бесплатных правок</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <p class="label reveal">03. <span>// услуги</span></p>
+      <h2 class="reveal">Чем могу помочь</h2>
+      <div class="services">
+        <div class="srv reveal"><span class="num">/01</span><div><h4>Бот-визитка</h4><ul><li>меню и ответы на частые вопросы</li><li>приём заявок владельцу</li><li>контакты и цены</li></ul></div><div class="price">от 4 000 ₽<small>2–3 дня</small></div></div>
+        <div class="srv reveal"><span class="num">/02</span><div><h4>Бот с записью или каталогом <span class="tag-pop">часто заказывают</span></h4><ul><li>запись или заказы</li><li>админ-панель</li><li>напоминания и рассылки</li><li>выгрузка в Excel</li></ul></div><div class="price">от 10 000 ₽<small>5–7 дней</small></div></div>
+        <div class="srv reveal"><span class="num">/03</span><div><h4>Лендинг с заявками</h4><ul><li>адаптив под телефоны</li><li>калькулятор или квиз</li><li>заявки в Telegram</li></ul></div><div class="price">от 7 000 ₽<small>3–7 дней</small></div></div>
+        <div class="srv reveal"><span class="num">/04</span><div><h4>Парсер и мониторинг</h4><ul><li>Excel / Google Таблицы</li><li>ежедневная проверка цен</li><li>уведомления в Telegram</li></ul></div><div class="price">от 2 000 ₽<small>1–3 дня</small></div></div>
+        <div class="srv reveal"><span class="num">/05</span><div><h4>Mini App, CRM, админки</h4><ul><li>магазин внутри Telegram</li><li>учёт заявок и клиентов</li><li>дашборды</li></ul></div><div class="price">от 15 000 ₽<small>5–14 дней</small></div></div>
+        <div class="srv reveal"><span class="num">/06</span><div><h4>Доработки и исправления</h4><ul><li>исправить ошибку</li><li>добавить функцию</li><li>подключить API или оплату</li></ul></div><div class="price">от 800 ₽<small>от 1 часа</small></div></div>
+      </div>
+      <p class="note reveal">// цены — ориентир для типовых задач; точную назову после обсуждения</p>
+    </div>
+  </section>
+
+  <section id="faq" style="padding-top:0">
+    <div class="wrap">
+      <p class="label reveal">?? <span>// частые вопросы</span></p>
+      <h2 class="reveal">Вопросы и ответы</h2>
+      <div class="faq">
+        <details class="reveal"><summary>Сколько стоит и от чего зависит цена?<i aria-hidden="true"></i></summary><div class="faq-a"><p>От количества функций и интеграций. Цены выше — ориентир для типовых задач. Точную стоимость назову после короткого обсуждения, и она зафиксирована до конца работы.</p></div></details>
+        <details class="reveal"><summary>Как проходит оплата?<i aria-hidden="true"></i></summary><div class="faq-a"><p>Удобнее всего через безопасную сделку на бирже (Kwork, FL.ru): деньги замораживаются и переходят исполнителю только после того, как вы приняли работу. Напрямую — частями, например 50% до начала и 50% после сдачи.</p></div></details>
+        <details class="reveal"><summary>Что нужно от меня?<i aria-hidden="true"></i></summary><div class="faq-a"><p>Описание задачи своими словами и, если есть, примеры того, что нравится. Для бота понадобится аккаунт в Telegram — токен бота создадим вместе за пару минут.</p></div></details>
+        <details class="reveal"><summary>Кто будет размещать бота или сайт?<i aria-hidden="true"></i></summary><div class="faq-a"><p>Помогу с этим. Сайт можно разместить бесплатно (GitHub Pages и аналоги), свой домен стоит несколько сотен рублей в год. Боту нужен сервер — обычно 200–500 ₽ в месяц, подберу недорогой вариант и всё настрою.</p></div></details>
+        <details class="reveal"><summary>Что если после сдачи что-то сломается?<i aria-hidden="true"></i></summary><div class="faq-a"><p>14 дней после сдачи исправляю ошибки бесплатно. Дальше — поддержка и доработки по договорённости.</p></div></details>
+        <details class="reveal"><summary>Можно доработать уже готовый проект?<i aria-hidden="true"></i></summary><div class="faq-a"><p>Да: исправить ошибку, добавить функцию, подключить оплату или CRM. Сначала посмотрю код и честно скажу, сколько это займёт.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <p class="label reveal">04. <span>// контакты</span></p>
+      <p class="big reveal"><span class="av"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="40" r="18" fill="#5b6478"/><path d="M18 100c3-28 17-42 32-42s29 14 32 42z" fill="#5b6478"/></svg></span>Давайте<br>поработаем</p>
+      <p class="case-lead reveal">Опишите задачу в паре предложений — отвечу в течение дня, задам вопросы и назову цену и срок. Оценка бесплатная.</p>
+      <div class="contact-row reveal">
+        <hr>
+        <a class="round magnetic" data-telegram href="#">Написать</a>
+      </div>
+      <div class="pills reveal">
+        <a class="btn magnetic" data-telegram href="#"><span>Telegram</span></a>
+        <a class="btn magnetic" data-email href="#"><span>Почта</span></a>
+        <a class="btn magnetic" data-github href="#"><span>GitHub</span></a>
+      </div>
+      <footer>
+        <div>ВЕРСИЯ<b>2026 ©</b></div>
+        <div>МЕСТНОЕ ВРЕМЯ<b id="clock">--:-- МСК</b></div>
+        <div>ДЕМО-ПРОЕКТЫ<b>компании в работах вымышлены</b></div>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<script src="site/config.js"></script>
+<script src="site/main.js"></script>
+</body>
+</html>

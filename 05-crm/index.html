@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Заявки — мини-CRM · ЛоджияЛаб (демо)</title>
+  <meta name="description" content="Демо-проект: мини-CRM для обработки заявок — дашборд, таблица, воронка продаж. Компания вымышленная.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M9 10h14v12H9zM16 10v12M9 16h14' stroke='white' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+  <script>
+    // Тема ставится до загрузки CSS, чтобы не было «вспышки» светлой темы
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('crm_theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Набор иконок (inline SVG sprite) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-dashboard" viewBox="0 0 24 24"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 4v4h6V4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-kanban" viewBox="0 0 24 24"><path d="M4 4h4v16H4zM10 4h4v10h-4zM16 4h4v13h-4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3.5h2.6l1.4 4-2 1.3a11 11 0 0 0 6.6 6.6l1.3-2 4 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5v5.5M12 16.5h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-sort" viewBox="0 0 24 24"><path d="M8 10l4-4 4 4M8 14l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sort-asc" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sort-desc" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M4 13l2.5-8h11L20 13v6H4zM4 13h5l1 2h4l1-2h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <div class="app">
+    <!-- Боковая панель (на телефоне превращается в нижнюю навигацию) -->
+    <aside class="sidebar" aria-label="Основная навигация">
+      <a class="brand" href="#dashboard" aria-label="ЛоджияЛаб — на дашборд">
+        <svg class="brand-logo" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="9" fill="var(--accent)"/>
+          <path d="M8.5 9.5h15v13h-15z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M16 9.5v13M8.5 16h15" stroke="#fff" stroke-width="2"/>
+          <path d="M6.5 22.5h19" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">ЛоджияЛаб</span>
+          <span class="brand-sub">CRM · Заявки</span>
+        </span>
+      </a>
+
+      <nav class="nav">
+        <a class="nav-link" href="#dashboard" data-view="dashboard">
+          <svg class="icon" aria-hidden="true"><use href="#i-dashboard"/></svg><span>Дашборд</span>
+        </a>
+        <a class="nav-link" href="#leads" data-view="leads">
+          <svg class="icon" aria-hidden="true"><use href="#i-list"/></svg><span>Заявки</span>
+          <span class="nav-badge" id="navNewCount" hidden></span>
+        </a>
+        <a class="nav-link" href="#funnel" data-view="funnel">
+          <svg class="icon" aria-hidden="true"><use href="#i-kanban"/></svg><span>Воронка</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="side-btn" type="button" id="themeToggle" aria-label="Переключить тему">
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+          <span class="theme-label">Тёмная тема</span>
+        </button>
+        <button class="side-btn" type="button" id="resetDemo">
+          <svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg>
+          <span>Сбросить демо-данные</span>
+        </button>
+        <p class="demo-note">Демо-проект. Компания и данные вымышлены.</p>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <h1 class="page-title" id="pageTitle">Дашборд</h1>
+        <div class="search">
+          <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+          <label class="sr-only" for="globalSearch">Поиск по имени, телефону или комментарию</label>
+          <input id="globalSearch" type="search" placeholder="Поиск по имени или телефону" autocomplete="off">
+          <kbd class="kbd" aria-hidden="true">/</kbd>
+        </div>
+        <button class="btn btn-primary" type="button" id="newLeadBtn">
+          <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span class="btn-text">Новая заявка</span>
+        </button>
+        <button class="icon-btn mobile-only" type="button" id="themeToggleMobile" aria-label="Переключить тему">
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        </button>
+      </header>
+
+      <main id="main" class="content" tabindex="-1">
+        <!-- ===== Дашборд ===== -->
+        <section class="view" id="view-dashboard" aria-labelledby="pageTitle">
+          <div class="kpi-grid" id="kpiGrid"></div>
+
+          <div class="dash-grid">
+            <article class="card card-chart">
+              <header class="card-head">
+                <div>
+                  <h2 class="card-title">Заявки по дням</h2>
+                  <p class="card-sub">Последние 30 дней</p>
+                </div>
+                <span class="card-meta" id="dailyTotal"></span>
+              </header>
+              <div class="chart" id="chartDaily"></div>
+            </article>
+
+            <article class="card">
+              <header class="card-head">
+                <div>
+                  <h2 class="card-title">Источники заявок</h2>
+                  <p class="card-sub">Все заявки в базе</p>
+                </div>
+              </header>
+              <div class="chart" id="chartSources"></div>
+            </article>
+
+            <article class="card card-attention">
+              <header class="card-head">
+                <div>
+                  <h2 class="card-title">Требуют внимания</h2>
+                  <p class="card-sub">Новые заявки без ответа дольше 24 часов</p>
+                </div>
+                <span class="pill pill-warn" id="attentionCount">0</span>
+              </header>
+              <ul class="attention-list" id="attentionList"></ul>
+            </article>
+          </div>
+
+          <footer class="mobile-footer mobile-only">
+            <p class="demo-note">Демо-проект. Компания «ЛоджияЛаб» и все данные вымышлены.</p>
+            <button class="btn btn-ghost btn-sm" type="button" id="resetDemoMobile">
+              <svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg>Сбросить демо-данные
+            </button>
+          </footer>
+        </section>
+
+        <!-- ===== Заявки ===== -->
+        <section class="view" id="view-leads" hidden aria-labelledby="pageTitle">
+          <div class="toolbar">
+            <div class="filters" role="group" aria-label="Фильтры">
+              <label class="field-inline">
+                <span class="sr-only">Статус</span>
+                <select id="filterStatus" class="select"></select>
+              </label>
+              <label class="field-inline">
+                <span class="sr-only">Источник</span>
+                <select id="filterSource" class="select"></select>
+              </label>
+              <label class="field-inline">
+                <span class="sr-only">Период</span>
+                <select id="filterPeriod" class="select"></select>
+              </label>
+              <button type="button" class="btn btn-ghost btn-sm" id="clearFilters" hidden>Сбросить фильтры</button>
+            </div>
+            <div class="toolbar-right">
+              <span class="muted" id="leadsSummary" aria-live="polite"></span>
+              <button type="button" class="btn btn-secondary btn-sm" id="exportCsv">
+                <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Экспорт CSV
+              </button>
+            </div>
+          </div>
+
+          <div class="bulk-bar" id="bulkBar" hidden role="region" aria-label="Действия с выбранными">
+            <span class="bulk-count" id="bulkCount"></span>
+            <label class="field-inline">
+              <span class="sr-only">Новый статус для выбранных</span>
+              <select id="bulkStatus" class="select select-sm"></select>
+            </label>
+            <button type="button" class="btn btn-primary btn-sm" id="bulkApply">Применить</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="bulkClear">Снять выделение</button>
+          </div>
+
+          <div class="card table-card">
+            <table class="table" id="leadsTable">
+              <thead>
+                <tr>
+                  <th class="col-check" scope="col">
+                    <input type="checkbox" id="selectAll" class="checkbox" aria-label="Выбрать все показанные заявки">
+                  </th>
+                  <th scope="col" aria-sort="none"><button type="button" class="th-sort" data-sort="name">Клиент<svg class="icon" aria-hidden="true"><use href="#i-sort"/></svg></button></th>
+                  <th scope="col" aria-sort="none"><button type="button" class="th-sort" data-sort="source">Источник<svg class="icon" aria-hidden="true"><use href="#i-sort"/></svg></button></th>
+                  <th scope="col" aria-sort="none"><button type="button" class="th-sort" data-sort="status">Статус<svg class="icon" aria-hidden="true"><use href="#i-sort"/></svg></button></th>
+                  <th scope="col" aria-sort="none" class="num"><button type="button" class="th-sort" data-sort="total">Сумма<svg class="icon" aria-hidden="true"><use href="#i-sort"/></svg></button></th>
+                  <th scope="col" aria-sort="none"><button type="button" class="th-sort" data-sort="manager">Менеджер<svg class="icon" aria-hidden="true"><use href="#i-sort"/></svg></button></th>
+                  <th scope="col" aria-sort="descending"><button type="button" class="th-sort" data-sort="createdAt">Создана<svg class="icon" aria-hidden="true"><use href="#i-sort"/></svg></button></th>
+                </tr>
+              </thead>
+              <tbody id="leadsBody"></tbody>
+            </table>
+            <div class="empty" id="leadsEmpty" hidden>
+              <svg class="empty-icon" aria-hidden="true"><use href="#i-inbox"/></svg>
+              <p class="empty-title">Ничего не найдено</p>
+              <p class="empty-text">Попробуйте изменить фильтры или строку поиска.</p>
+              <button type="button" class="btn btn-secondary btn-sm" id="emptyReset">Сбросить фильтры</button>
+            </div>
+          </div>
+          <div class="more-wrap">
+            <button type="button" class="btn btn-secondary" id="showMore" hidden>Показать ещё</button>
+          </div>
+        </section>
+
+        <!-- ===== Воронка ===== -->
+        <section class="view" id="view-funnel" hidden aria-labelledby="pageTitle">
+          <p class="muted funnel-hint">Перетащите карточку в нужную колонку или выберите статус в меню карточки.</p>
+          <div class="kanban" id="kanban"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ===== Карточка заявки (боковая панель) ===== -->
+  <div class="overlay" id="drawerOverlay" hidden></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden tabindex="-1">
+    <header class="drawer-head">
+      <div>
+        <p class="drawer-kicker" id="drawerKicker"></p>
+        <h2 class="drawer-title" id="drawerTitle">Заявка</h2>
+      </div>
+      <button type="button" class="icon-btn" id="drawerClose" aria-label="Закрыть карточку">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </header>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <!-- ===== Модальное окно «Новая заявка» ===== -->
+  <div class="modal-backdrop" id="leadModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="leadModalTitle">
+      <header class="modal-head">
+        <h2 class="modal-title" id="leadModalTitle">Новая заявка</h2>
+        <button type="button" class="icon-btn" id="leadModalClose" aria-label="Закрыть">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </header>
+      <form id="leadForm" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="leadName">Имя клиента <span class="req" aria-hidden="true">*</span></label>
+            <input id="leadName" name="name" class="input" type="text" autocomplete="off" required maxlength="60" aria-describedby="leadNameError">
+            <p class="field-error" id="leadNameError"></p>
+          </div>
+          <div class="field">
+            <label for="leadPhone">Телефон <span class="req" aria-hidden="true">*</span></label>
+            <input id="leadPhone" name="phone" class="input" type="tel" inputmode="tel" autocomplete="off" placeholder="+7 (900) 000-00-00" required aria-describedby="leadPhoneError">
+            <p class="field-error" id="leadPhoneError"></p>
+          </div>
+          <div class="field">
+            <label for="leadSource">Источник</label>
+            <select id="leadSource" name="source" class="select" aria-describedby="leadSourceError"></select>
+            <p class="field-error" id="leadSourceError"></p>
+          </div>
+          <div class="field">
+            <label for="leadTotal">Сумма, ₽</label>
+            <input id="leadTotal" name="total" class="input" type="text" inputmode="numeric" placeholder="Например, 85 000" aria-describedby="leadTotalError">
+            <p class="field-error" id="leadTotalError"></p>
+          </div>
+          <div class="field">
+            <label for="leadStatus">Статус</label>
+            <select id="leadStatus" name="status" class="select"></select>
+          </div>
+          <div class="field">
+            <label for="leadManager">Менеджер</label>
+            <select id="leadManager" name="manager" class="select"></select>
+          </div>
+          <div class="field field-wide">
+            <label for="leadCalc">Расчёт</label>
+            <input id="leadCalc" name="calc" class="input" type="text" placeholder="Балкон 3 м — тёплое остекление, ПВХ">
+          </div>
+          <div class="field field-wide">
+            <label for="leadComment">Комментарий</label>
+            <textarea id="leadComment" name="comment" class="input textarea" rows="3" placeholder="Удобное время звонка, детали объекта…"></textarea>
+          </div>
+        </div>
+        <footer class="modal-foot">
+          <button type="button" class="btn btn-ghost" id="leadCancel">Отмена</button>
+          <button type="submit" class="btn btn-primary">Создать заявку</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== Подтверждение ===== -->
+  <div class="modal-backdrop" id="confirmModal" hidden>
+    <div class="modal modal-sm" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmText">
+      <h2 class="modal-title" id="confirmTitle">Удалить заявку?</h2>
+      <p class="modal-text" id="confirmText"></p>
+      <footer class="modal-foot">
+        <button type="button" class="btn btn-ghost" id="confirmCancel">Отмена</button>
+        <button type="button" class="btn btn-danger" id="confirmOk">Удалить</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="js/logic.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
