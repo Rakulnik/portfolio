@@ -1,9 +1,10 @@
 /* ============ ВАШИ ДАННЫЕ ============
-   Поменяйте здесь — обновится на всех страницах. */
+   Поменяйте здесь — обновится на всех страницах.
+   Если почты нет — оставьте email пустым, кнопка «Почта» спрячется. */
 window.PROFILE = {
-  name: "Артём Волков",
-  telegram: "https://t.me/your_username",
-  email: "you@example.com",
+  name: "Вадим Владов",
+  telegram: "https://t.me/Rakulnik",
+  email: "",
   github: "https://github.com/Rakulnik/portfolio",
   timezone: "Europe/Moscow",
   timezoneLabel: "МСК",

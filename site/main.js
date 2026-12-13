@@ -10,7 +10,8 @@
   /* ---------- контакты из config.js ---------- */
   const ext = (a, url) => { a.href = url; a.target = "_blank"; a.rel = "noopener"; };
   $$("[data-telegram]").forEach(a => ext(a, PROFILE.telegram));
-  $$("[data-email]").forEach(a => (a.href = "mailto:" + PROFILE.email));
+  // нет почты в config.js — прячем кнопку «Почта»
+  $$("[data-email]").forEach(a => { if (PROFILE.email) a.href = "mailto:" + PROFILE.email; else a.hidden = true; });
   $$("[data-github]").forEach(a => ext(a, PROFILE.github));
   $$("[data-code]").forEach(a => ext(a, `${PROFILE.github}/tree/main/${a.dataset.code}`));
   $$("[data-name]").forEach(el => (el.textContent = PROFILE.name));

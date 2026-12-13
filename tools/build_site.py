@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(sys.argv[1])
 SITE_URL = "https://rakulnik.github.io/portfolio"   # меняется при публикации
-NAME_FIRST, NAME_LAST = "Артём", "Волков"
+NAME_FIRST, NAME_LAST = "Вадим", "Владов"
 NAME = f"{NAME_FIRST} {NAME_LAST}"
 
 
@@ -59,7 +59,7 @@ def contact(root):
     return f"""  <section class="contact" id="contact">
     <div class="wrap">
       <p class="label reveal">04. <span>// контакты</span></p>
-      <p class="big reveal"><span class="av"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="40" r="18" fill="#5b6478"/><path d="M18 100c3-28 17-42 32-42s29 14 32 42z" fill="#5b6478"/></svg></span>Давайте<br>поработаем</p>
+      <p class="big reveal"><span class="av"><img src="{root}assets/me-avatar.webp" alt="" width="240" height="240"></span>Давайте<br>поработаем</p>
       <p class="case-lead reveal">Опишите задачу в паре предложений — отвечу в течение дня, задам вопросы и назову цену и срок. Оценка бесплатная.</p>
       <div class="contact-row reveal">
         <hr>
@@ -261,24 +261,15 @@ def build_index():
   <section id="about">
     <div class="wrap about">
       <div class="photo tilt reveal">
-        <!-- заглушка вместо фото: замените на <img src="assets/me.jpg" alt="..."> -->
-        <svg viewBox="0 0 400 500" aria-hidden="true">
-          <defs>
-            <radialGradient id="g1" cx="70%" cy="20%" r="70%"><stop offset="0" stop-color="#ff8a3d" stop-opacity=".55"/><stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/></radialGradient>
-            <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4256"/><stop offset="1" stop-color="#1a1e29"/></linearGradient>
-          </defs>
-          <rect width="400" height="500" fill="url(#g1)"/>
-          <circle cx="200" cy="200" r="78" fill="url(#g2)"/>
-          <path d="M60 500c10-120 70-190 140-190s130 70 140 190z" fill="url(#g2)"/>
-        </svg>
+        <img src="assets/me.webp" alt="{NAME} — фото" width="800" height="1000" loading="lazy">
         <span class="glare"></span>
-        <span class="tag">здесь будет ваше фото</span>
+        <span class="tag">// {NAME_FIRST.lower()}, разработчик</span>
       </div>
       <div class="reveal">
         <p class="label">00. <span>// обо мне</span></p>
         <div class="code">
           <div class="code-bar"><i></i><i></i><i></i><span>about_me.py</span></div>
-<pre><span class="l"><span class="k">class</span> <span class="f">Developer</span>:</span><span class="l">    name  = <span class="s">"{NAME}"</span></span><span class="l">    city  = <span class="s">"Москва"</span>  <span class="c"># работаю удалённо</span></span><span class="l">    stack = [<span class="s">"Python"</span>, <span class="s">"aiogram"</span>, <span class="s">"JavaScript"</span>, <span class="s">"SQL"</span>]</span><span class="l"></span><span class="l">    <span class="k">def</span> <span class="f">how_i_work</span>(self):</span><span class="l">        <span class="k">return</span> [</span><span class="l">            <span class="s">"сначала вопросы — потом код"</span>,</span><span class="l">            <span class="s">"показываю прогресс каждые 1–2 дня"</span>,</span><span class="l">            <span class="s">"сдаю с инструкцией и тестами"</span>,</span><span class="l">        ]</span></pre>
+<pre><span class="l"><span class="k">class</span> <span class="f">Developer</span>:</span><span class="l">    name   = <span class="s">"{NAME}"</span></span><span class="l">    remote = <span class="k">True</span>  <span class="c"># работаю удалённо</span></span><span class="l">    stack  = [<span class="s">"Python"</span>, <span class="s">"aiogram"</span>, <span class="s">"JavaScript"</span>, <span class="s">"SQL"</span>]</span><span class="l"></span><span class="l">    <span class="k">def</span> <span class="f">how_i_work</span>(self):</span><span class="l">        <span class="k">return</span> [</span><span class="l">            <span class="s">"сначала вопросы — потом код"</span>,</span><span class="l">            <span class="s">"показываю прогресс каждые 1–2 дня"</span>,</span><span class="l">            <span class="s">"сдаю с инструкцией и тестами"</span>,</span><span class="l">        ]</span></pre>
         </div>
       </div>
     </div>
