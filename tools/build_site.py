@@ -423,6 +423,17 @@ def build_index():
           <p>Делаю Telegram-ботов, сайты и программы, которые берут рутину на себя: принимают заявки, собирают данные, считают и присылают отчёты. Разбираюсь в вашей задаче, называю цену и срок до начала работы, показываю прогресс каждые 1–2 дня и сдаю всё с понятной инструкцией.</p>""",
              f"""          <p>Hi! I’m {first}, a software developer. I graduated from a university in the Czech Republic with a degree in Information Systems. I’ve been programming since school, took part in programming olympiads and won them.</p>
           <p>I build Telegram bots, websites and tools that take routine work off your hands: they take orders and requests, collect data, do the calculations and send you reports. I dig into your task, agree on the price and deadline before I start, show progress every 1–2 days and deliver everything with clear instructions.</p>""")
+    langs = ["Python", "C#", "C++", "JavaScript", "SQL", "HTML / CSS"]
+    skills = tr(["Telegram-боты", "парсинг данных", "автоматизация", "базы данных и их администрирование", "анализ данных и статистика",
+                 "анализ и проектирование информационных систем", "алгоритмы и структуры данных", "компьютерные сети", "безопасность в IT"],
+                ["Telegram bots", "web scraping", "automation", "database design and administration", "data analysis and statistics",
+                 "information systems analysis and design", "algorithms and data structures", "computer networks", "IT security"])
+    chips_l = "".join(f"<span>{escape(x)}</span>" for x in langs)
+    chips_s = "".join(f"<span>{escape(x)}</span>" for x in skills)
+    skills = f"""        <p class="skills-label">// {tr("языки", "languages")}</p>
+        <div class="chips">{chips_l}</div>
+        <p class="skills-label">// {tr("навыки", "skills")}</p>
+        <div class="chips skills">{chips_s}</div>"""
     html = head(title, desc, page) + f"""
 <div class="preloader" aria-hidden="true"><div class="hello" id="hello">{tr("Привет", "Hello")}</div></div>
 """ + header(page) + f"""
@@ -465,6 +476,7 @@ def build_index():
         <div class="bio">
 {bio}
         </div>
+{skills}
         </div>
       </div>
     </div>

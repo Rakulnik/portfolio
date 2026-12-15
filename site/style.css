@@ -342,3 +342,5 @@ html.arrive::after { content: ""; position: fixed; inset: 0; background: #050608
 .bio-points b::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 10px; border-radius: 50%; background: var(--accent); vertical-align: middle; }
 .bio-points span { font-size: 14px; line-height: 1.5; color: var(--muted); }
 @media (max-width: 900px) { .bio-points { grid-template-columns: 1fr; } .bio p { font-size: 16px; } }
+.skills-label { margin: 26px 0 4px; font-family: var(--mono); font-size: 13px; letter-spacing: .04em; color: var(--muted); }
+.chips.skills span { color: #c3c9d6; }
