@@ -55,7 +55,6 @@ def ver(rel):
 
 def head(title, desc, page, extra=""):
     root = site_root(page)
-    ru_url = f"{SITE_URL}/ru/{page}".replace("index.html", "")
     en_url = f"{SITE_URL}/{page}".replace("index.html", "")
     return f"""<!DOCTYPE html>
 <html lang="{LANG}">
@@ -72,8 +71,7 @@ def head(title, desc, page, extra=""):
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a0c11">
-<link rel="alternate" hreflang="ru" href="{ru_url}">
-<link rel="alternate" hreflang="en" href="{en_url}">
+<link rel="canonical" href="{en_url}">
 <link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{root}assets/apple-touch-icon.png">
 <link rel="preload" href="{root}site/fonts/manrope-{"cyrillic" if LANG == "ru" else "latin"}.woff2" as="font" type="font/woff2" crossorigin>
@@ -90,9 +88,6 @@ def header(page):
     items = [("01", tr("работы", "work"), "#works"), ("02", tr("как работаю", "process"), "#process"),
              ("03", tr("услуги", "services"), "#services"), ("04", tr("контакты", "contact"), "#contact")]
     lis = [f'        <li><a href="{p}{h}"><small>{n}</small>// {t}</a></li>' for n, t, h in items]
-    other = "en"
-    if LANG == "ru":   # в английской версии переключателя нет — только на русской есть путь обратно
-        lis.append(f'        <li><a href="{alt_href(page)}" hreflang="{other}" lang="{other}"><small>{other}</small>// {tr("english", "русский")}</a></li>')
     lis = "\n".join(lis)
     return f"""<header id="header">
   <div class="wrap bar">
@@ -655,7 +650,8 @@ def build_redirects():
 
 
 build_redirects()
-for LANG in ("ru", "en"):
+LANG = "en"   # сайт только на английском; русские тексты оставлены в коде на случай, если понадобятся
+if True:
     build_index()
     for i, c in enumerate(cases()):
         build_case(i, c)
