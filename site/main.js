@@ -61,7 +61,9 @@
   if (!pre) { reveal(); startPage(); }
   else if (reduce || arrived || sessionStorage.getItem("seen")) { pre.remove(); reveal(); startPage(); }
   else {
-    const words = ["Привет", "Hello", "Hola", "Bonjour", "Ciao", "Привет"];
+    const words = document.documentElement.lang === "en"
+      ? ["Hello", "Ahoj", "Hola", "Bonjour", "Ciao", "Hello"]
+      : ["Привет", "Hello", "Ahoj", "Bonjour", "Ciao", "Привет"];
     let i = 0; const el = $("#hello");
     const t = setInterval(() => {
       el.textContent = words[++i];
@@ -200,8 +202,10 @@
   /* ---------- местное время ---------- */
   const clock = $("#clock");
   if (clock) {
-    const tz = PROFILE.timezone || "Europe/Moscow";
-    const tick = () => (clock.textContent = new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit", timeZone: tz }) + " " + (PROFILE.timezoneLabel || "МСК"));
+    const tz = PROFILE.timezone || "Europe/Prague";
+    const loc = document.documentElement.lang === "en" ? "en-GB" : "ru-RU";
+    const label = clock.dataset.tzLabel || PROFILE.timezoneLabel || "";
+    const tick = () => (clock.textContent = new Date().toLocaleTimeString(loc, { hour: "2-digit", minute: "2-digit", timeZone: tz }) + " " + label);
     tick(); setInterval(tick, 30000);
   }
 })();

@@ -6,6 +6,6 @@ window.PROFILE = {
   telegram: "https://t.me/Rakulnik",
   email: "",
   github: "https://github.com/Rakulnik/portfolio",
-  timezone: "Europe/Moscow",
-  timezoneLabel: "МСК",
+  timezone: "Europe/Prague",
+  timezoneLabel: "Прага",
 };
