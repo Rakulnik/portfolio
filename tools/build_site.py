@@ -27,20 +27,24 @@ def name_full():
     return " ".join(NAMES[LANG])
 
 
+# Английская версия — главная (в корне), русская — в папке ru/
+SUBDIR = {"en": "", "ru": "ru"}
+
+
 def out_dir():
-    return ROOT / "en" if LANG == "en" else ROOT
+    return ROOT / SUBDIR[LANG] if SUBDIR[LANG] else ROOT
 
 
 def site_root(page):
     """Путь от страницы до корня сайта (там лежат assets/, site/ и демо)."""
-    depth = page.count("/") + (1 if LANG == "en" else 0)
+    depth = page.count("/") + (1 if SUBDIR[LANG] else 0)
     return "../" * depth
 
 
 def alt_href(page):
     """Ссылка на эту же страницу на другом языке."""
     up = "../" * page.count("/")
-    return f"{up}../{page}" if LANG == "en" else f"{up}en/{page}"
+    return f"{up}../{page}" if SUBDIR[LANG] else f"{up}ru/{page}"
 
 
 def ver(rel):
@@ -51,8 +55,8 @@ def ver(rel):
 
 def head(title, desc, page, extra=""):
     root = site_root(page)
-    ru_url = f"{SITE_URL}/{page}".replace("index.html", "")
-    en_url = f"{SITE_URL}/en/{page}".replace("index.html", "")
+    ru_url = f"{SITE_URL}/ru/{page}".replace("index.html", "")
+    en_url = f"{SITE_URL}/{page}".replace("index.html", "")
     return f"""<!DOCTYPE html>
 <html lang="{LANG}">
 <head>
@@ -416,9 +420,15 @@ def build_index():
     first, last = NAMES[LANG]
     desc = tr("Telegram-боты, Mini Apps, сайты, CRM и парсеры для малого бизнеса. Портфолио с живыми демо, фиксированная цена, 14 дней бесплатных правок.",
               "Telegram bots, Mini Apps, websites, CRMs and scrapers for small businesses. Portfolio with live demos, fixed price, 14 days of free fixes.")
-    title = tr(f"{name_full()} — Python-разработчик: боты, сайты, парсеры", f"{name_full()} — Python developer: bots, websites, scrapers")
-    marquee = tr('<span>Telegram-боты</span><span><em>✦</em> Парсеры</span><span>Сайты</span><span><em>✦</em> Mini Apps</span><span>CRM</span><span><em>✦</em> Автоматизация</span>',
-                 '<span>Telegram bots</span><span><em>✦</em> Scrapers</span><span>Websites</span><span><em>✦</em> Mini Apps</span><span>CRM</span><span><em>✦</em> Automation</span>')
+    title = tr(f"{name_full()} — боты, ИИ и автоматизация на Python", f"{name_full()} — Bots, AI & Automation in Python")
+    r1 = tr(["Telegram-боты", "Боты с ИИ", "Автоматизация", "Парсинг данных", "Mini Apps", "Сайты"],
+            ["Telegram bots", "AI chatbots", "Automation", "Web scraping", "Mini Apps", "Websites"])
+    r2 = ["Python", "C#", "C++", "JavaScript", "SQL", tr("Программы для Windows", "Windows apps"), tr("Исправление ошибок", "Bug fixing")]
+    star = '<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.7 6.4 5.6 11.3 12 12-6.4.7-11.3 5.6-12 12-.7-6.4-5.6-11.3-12-12C6.4 11.3 11.3 6.4 12 0z"/></svg>'
+    t1 = "".join(f"<span>{escape(x)}{star}</span>" for x in r1)
+    t2 = "".join(f'<span>{escape(x)}<b class="dot"></b></span>' for x in r2)
+    marquee = f"""<div class="ribbon r1"><div class="track" data-dir="-1">{t1}</div></div>
+    <div class="ribbon r2"><div class="track" data-dir="1">{t2}</div></div>"""
     bio = tr(f"""          <p>Привет! Я {first}, программист. Окончил университет в Чехии по специальности «Информационные системы». Программированием занимаюсь со школы: участвовал в олимпиадах по программированию и побеждал в них.</p>
           <p>Делаю Telegram-ботов, сайты и программы, которые берут рутину на себя: принимают заявки, собирают данные, считают и присылают отчёты. Разбираюсь в вашей задаче, называю цену и срок до начала работы, показываю прогресс каждые 1–2 дня и сдаю всё с понятной инструкцией.</p>""",
              f"""          <p>Hi! I’m {first}, a software developer. I graduated from a university in the Czech Republic with a degree in Information Systems. I’ve been programming since school, took part in programming olympiads and won them.</p>
@@ -459,8 +469,8 @@ def build_index():
     <span class="scroll-hint" aria-hidden="true"></span>
   </section>
 
-  <div class="marquee" aria-hidden="true">
-    <div class="track" id="track">{marquee}</div>
+  <div class="ribbons" aria-hidden="true">
+    {marquee}
   </div>
 
   <section id="about">
@@ -593,6 +603,20 @@ def build_case(i, c):
     (out_dir() / page).write_text(html, encoding="utf-8")
 
 
+def build_redirects():
+    """Старые адреса /en/… ведут на новую главную (английская теперь в корне)."""
+    pages = ["index.html"] + [f"work/{c['slug']}.html" for c in CASES_EN]
+    for page in pages:
+        target = "../" * (page.count("/") + 1) + page
+        f = ROOT / "en" / page
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Redirecting…</title>
+<meta http-equiv="refresh" content="0; url={target}"><link rel="canonical" href="{SITE_URL}/{page.replace("index.html", "")}"></head>
+<body><a href="{target}">Continue</a></body></html>
+''', encoding="utf-8")
+
+
+build_redirects()
 for LANG in ("ru", "en"):
     build_index()
     for i, c in enumerate(cases()):

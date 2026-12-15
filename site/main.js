@@ -139,17 +139,26 @@
     }
   }
 
-  /* ---------- бегущая строка ---------- */
-  const track = $("#track");
-  if (track) {
-    const chunk = track.innerHTML; track.innerHTML = chunk + chunk;
-    let x = 0, dir = -1, lastY = scrollY;
-    addEventListener("scroll", () => { dir = scrollY > lastY ? -1 : 1; lastY = scrollY; }, { passive: true });
+  /* ---------- 3D-ленты: едут навстречу, ускоряются и разворачиваются при прокрутке ---------- */
+  const tracks = [...document.querySelectorAll(".ribbon .track")];
+  if (tracks.length) {
+    const st = tracks.map(t => { t.innerHTML = t.innerHTML.repeat(4); return { t, x: 0, dir: +t.dataset.dir || -1 }; });
+    let flip = 1, boost = 0, lastY = scrollY;
+    addEventListener("scroll", () => {
+      const d = scrollY - lastY; lastY = scrollY;
+      if (d) flip = d > 0 ? 1 : -1;
+      boost = Math.min(boost + Math.abs(d) * 0.04, 6);
+    }, { passive: true });
     (function loop() {
       if (!reduce) {
-        const half = track.scrollWidth / 2;
-        x += dir * 0.6; if (x <= -half) x += half; if (x > 0) x -= half;
-        track.style.transform = `translateX(${x}px)`;
+        boost *= 0.94;
+        st.forEach(s => {
+          const quarter = s.t.scrollWidth / 4;
+          s.x += s.dir * flip * (0.7 + boost);
+          if (s.x <= -quarter) s.x += quarter;
+          if (s.x > 0) s.x -= quarter;
+          s.t.style.transform = `translate3d(${s.x}px,0,0)`;
+        });
       }
       requestAnimationFrame(loop);
     })();

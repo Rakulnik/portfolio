@@ -1,26 +1,26 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Парсер и мониторинг цен — кейс | Вадим Владов</title>
-<meta name="description" content="Собирает каталог интернет-магазина в Excel, а в режиме мониторинга сравнивает цены с прошлой проверкой и присылает изменения в Telegram.">
+<title>Scraper and price monitoring — case study | Vadim Vladov</title>
+<meta name="description" content="Collects an online store’s catalog into Excel, and in monitoring mode compares prices with the previous check and sends the changes to Telegram.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Парсер и мониторинг цен — кейс | Вадим Владов">
-<meta property="og:description" content="Собирает каталог интернет-магазина в Excel, а в режиме мониторинга сравнивает цены с прошлой проверкой и присылает изменения в Telegram.">
+<meta property="og:title" content="Scraper and price monitoring — case study | Vadim Vladov">
+<meta property="og:description" content="Collects an online store’s catalog into Excel, and in monitoring mode compares prices with the previous check and sends the changes to Telegram.">
 <meta property="og:image" content="https://rakulnik.github.io/portfolio/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a0c11">
-<link rel="alternate" hreflang="ru" href="https://rakulnik.github.io/portfolio/work/parser.html">
-<link rel="alternate" hreflang="en" href="https://rakulnik.github.io/portfolio/en/work/parser.html">
+<link rel="alternate" hreflang="ru" href="https://rakulnik.github.io/portfolio/ru/work/parser.html">
+<link rel="alternate" hreflang="en" href="https://rakulnik.github.io/portfolio/work/parser.html">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../site/style.css?v=2383377d">
+<link rel="stylesheet" href="../site/style.css?v=20731f6f">
 <script>if (sessionStorage.getItem("curtain")) document.documentElement.classList.add("arrive");</script>
 </head>
 <body>
@@ -28,13 +28,13 @@
   <div class="wrap bar">
 
     <nav>
-      <button class="burger" id="burger" aria-label="Меню" aria-expanded="false">☰</button>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
       <ul id="menu">
-        <li><a href="../index.html#works"><small>01</small>// работы</a></li>
-        <li><a href="../index.html#process"><small>02</small>// как работаю</a></li>
-        <li><a href="../index.html#services"><small>03</small>// услуги</a></li>
-        <li><a href="../index.html#contact"><small>04</small>// контакты</a></li>
-        <li><a href="../en/work/parser.html" hreflang="en" lang="en"><small>en</small>// english</a></li>
+        <li><a href="../index.html#works"><small>01</small>// work</a></li>
+        <li><a href="../index.html#process"><small>02</small>// process</a></li>
+        <li><a href="../index.html#services"><small>03</small>// services</a></li>
+        <li><a href="../index.html#contact"><small>04</small>// contact</a></li>
+        <li><a href="../ru/work/parser.html" hreflang="ru" lang="ru"><small>ru</small>// русский</a></li>
       </ul>
     </nav>
   </div>
@@ -43,64 +43,64 @@
 <main id="top">
   <section class="case-hero">
     <div class="wrap">
-      <a class="back" href="../index.html#works" data-curtain="Все работы">← все работы</a>
-      <p class="label">Кейс 05 / 05 &nbsp;<span>// парсинг данных</span></p>
-      <h1 class="case-title"><span class="ln"><span>Парсер</span></span><span class="ln"><span>и мониторинг цен</span></span></h1>
-      <p class="case-lead reveal">Собирает каталог интернет-магазина в Excel, а в режиме мониторинга сравнивает цены с прошлой проверкой и присылает изменения в Telegram.</p>
+      <a class="back" href="../index.html#works" data-curtain="All work">← all work</a>
+      <p class="label">Case 05 / 05 &nbsp;<span>// data scraping</span></p>
+      <h1 class="case-title"><span class="ln"><span>Scraper</span></span><span class="ln"><span>and price monitoring</span></span></h1>
+      <p class="case-lead reveal">Collects an online store’s catalog into Excel, and in monitoring mode compares prices with the previous check and sends the changes to Telegram.</p>
       <div class="case-actions reveal">
-        <a class="btn accent magnetic" href="../01-parser/output/books.xlsx" download><span>Пример каталога .xlsx ↓</span></a>
-        <a class="btn magnetic" href="../01-parser/output/changes.xlsx" download><span>Отчёт об изменениях .xlsx ↓</span></a>
-        <a class="btn magnetic" data-code="01-parser"><span>Код ↗</span></a>
-        <a class="btn magnetic" data-telegram href="#"><span>Хочу такой же</span></a>
+        <a class="btn accent magnetic" href="../01-parser/output/books.xlsx" download><span>Sample catalog .xlsx ↓</span></a>
+        <a class="btn magnetic" href="../01-parser/output/changes.xlsx" download><span>Change report .xlsx ↓</span></a>
+        <a class="btn magnetic" data-code="01-parser"><span>Code ↗</span></a>
+        <a class="btn magnetic" data-telegram href="#"><span>I want the same</span></a>
       </div>
-      <div class="case-meta reveal"><div>Тип<b>Парсинг и автоматизация</b></div><div>Стек<b>Python, requests, BeautifulSoup, openpyxl</b></div><div>Для кого<b>Магазины, закупщики, маркетологи</b></div><div>Данные<b>Учебный сайт books.toscrape.com</b></div></div>
+      <div class="case-meta reveal"><div>Type<b>Scraping and automation</b></div><div>Stack<b>Python, requests, BeautifulSoup, openpyxl</b></div><div>For<b>Shops, buyers, marketers</b></div><div>Data<b>Practice site books.toscrape.com</b></div></div>
     </div>
   </section>
 
   <div class="wrap">
     <figure class="case-cover reveal">
-      <div class="frame"><img src="../assets/video/parser-poster.webp" data-anim="../assets/video/parser.webp" alt="Парсер и мониторинг цен — запись работы" width="960" height="660"></div>
-      <figcaption class="fiction">* Сайт books.toscrape.com создан специально для практики парсинга. В демо-отчёте изменения цен смоделированы.</figcaption>
+      <div class="frame"><img src="../assets/video/parser-poster.webp" data-anim="../assets/video/parser.webp" alt="Scraper and price monitoring — screen recording" width="960" height="660"></div>
+      <figcaption class="fiction">* books.toscrape.com was made specifically for scraping practice. Price changes in the demo report are simulated.</figcaption>
     </figure>
 
     <div class="case-body" style="margin-top:40px">
-      <div class="case-row reveal"><h2><small>01 /</small>Задача</h2><div><p>Нужно регулярно знать цены и наличие у конкурентов или поставщиков. Вручную это часы копирования, а изменения легко пропустить.</p></div></div>
-      <div class="case-row reveal"><h2><small>02 /</small>Решение</h2><div class="feat"><div><b>Быстрый сбор</b><span>1000 товаров за 44 секунды в 10 потоков.</span></div><div><b>Устойчивость</b><span>Повторные попытки при сбоях сети с паузами между ними.</span></div><div><b>Готовый Excel</b><span>Оформленная таблица с фильтрами, ссылками и листом «Сводка», плюс CSV и JSON.</span></div><div><b>Мониторинг</b><span>Сравнение с прошлой проверкой: подешевело, подорожало, новые, пропавшие, наличие.</span></div><div><b>Уведомления в Telegram</b><span>Короткая сводка с крупнейшими изменениями и файл с отчётом.</span></div><div><b>Google Таблицы</b><span>По желанию — выгрузка изменений и история проверок.</span></div></div></div>
-      <div class="case-row reveal"><h2><small>03 /</small>Как устроено</h2><div><p>Запуск одной командой, ежедневное расписание — через планировщик Windows или cron. Токены хранятся в файле настроек, а не в коде. Сравнение, оформление отчёта и сообщений покрыты тестами, которые не обращаются к сети.</p><div class="chips"><span>Python</span><span>requests</span><span>BeautifulSoup</span><span>ThreadPoolExecutor</span><span>openpyxl</span><span>Telegram Bot API</span><span>pytest</span></div></div></div>
-      <div class="case-row reveal"><h2><small>04 /</small>В цифрах</h2><div class="nums"><div><b>1000</b><span>товаров за 44 секунды</span></div><div><b>3</b><span>формата: Excel, CSV, JSON</span></div><div><b>31</b><span>автотест</span></div></div></div>
-      <div class="case-row reveal"><h2><small>05 /</small>Скриншот</h2><figure class="shot"><img src="../assets/parser.webp" alt="Парсер и мониторинг цен — общий вид" loading="lazy"></figure></div>
+      <div class="case-row reveal"><h2><small>01 /</small>Task</h2><div><p>You need to keep track of competitors’ or suppliers’ prices and stock. By hand that’s hours of copying, and changes are easy to miss.</p></div></div>
+      <div class="case-row reveal"><h2><small>02 /</small>Solution</h2><div class="feat"><div><b>Fast collection</b><span>1,000 products in 44 seconds using 10 threads.</span></div><div><b>Resilient</b><span>Retries on network failures with pauses between attempts.</span></div><div><b>Ready-made Excel</b><span>A formatted table with filters, links and a “Summary” sheet, plus CSV and JSON.</span></div><div><b>Monitoring</b><span>Compared with the previous check: cheaper, more expensive, new, removed, stock.</span></div><div><b>Telegram alerts</b><span>A short summary with the biggest changes and the report file.</span></div><div><b>Google Sheets</b><span>Optionally — export of changes and the history of checks.</span></div></div></div>
+      <div class="case-row reveal"><h2><small>03 /</small>How it works</h2><div><p>Runs with one command; the daily schedule is set up with Windows Task Scheduler or cron. Tokens are stored in a settings file, not in the code. Comparison, report formatting and messages are covered by tests that don’t touch the network.</p><div class="chips"><span>Python</span><span>requests</span><span>BeautifulSoup</span><span>ThreadPoolExecutor</span><span>openpyxl</span><span>Telegram Bot API</span><span>pytest</span></div></div></div>
+      <div class="case-row reveal"><h2><small>04 /</small>In numbers</h2><div class="nums"><div><b>1000</b><span>products in 44 seconds</span></div><div><b>3</b><span>formats: Excel, CSV, JSON</span></div><div><b>31</b><span>automated tests</span></div></div></div>
+      <div class="case-row reveal"><h2><small>05 /</small>Screenshot</h2><figure class="shot"><img src="../assets/parser.webp" alt="Scraper and price monitoring — overview" loading="lazy"></figure></div>
     </div>
   </div>
 
-  <a class="next-case" href="bot.html" data-curtain="Бот онлайн-записи">
-    <small>следующий проект</small>
-    <strong>Бот онлайн-записи</strong>
+  <a class="next-case" href="bot.html" data-curtain="Online booking bot">
+    <small>next project</small>
+    <strong>Online booking bot</strong>
     <span class="arrow" aria-hidden="true">→</span>
   </a>
 
   <section class="contact" id="contact">
     <div class="wrap">
-      <p class="label reveal">04. <span>// контакты</span></p>
-      <p class="big reveal">Давайте<br>поработаем</p>
-      <p class="case-lead reveal">Опишите задачу в паре предложений — отвечу в течение дня, задам вопросы и назову цену и срок. Оценка бесплатная.</p>
+      <p class="label reveal">04. <span>// contact</span></p>
+      <p class="big reveal">Let’s<br>work together</p>
+      <p class="case-lead reveal">Describe your task in a couple of sentences — I’ll reply within a day, ask questions and give you a price and a deadline. The estimate is free.</p>
       <div class="contact-row reveal">
         <hr>
-        <a class="round magnetic" data-telegram href="#">Написать</a>
+        <a class="round magnetic" data-telegram href="#">Message</a>
       </div>
       <div class="pills reveal">
         <a class="btn magnetic" data-telegram href="#"><span>Telegram</span></a>
-        <a class="btn magnetic" data-email href="#"><span>Почта</span></a>
+        <a class="btn magnetic" data-email href="#"><span>Email</span></a>
         <a class="btn magnetic" data-github href="#"><span>GitHub</span></a>
       </div>
       <footer>
-        <div>ВЕРСИЯ<b>2026 ©</b></div>
-        <div>МЕСТНОЕ ВРЕМЯ<b id="clock" data-tz-label="Прага">--:--</b></div>
+        <div>VERSION<b>2026 ©</b></div>
+        <div>LOCAL TIME<b id="clock" data-tz-label="Prague">--:--</b></div>
       </footer>
     </div>
   </section>
 </main>
 
 <script src="../site/config.js?v=b02ff71a"></script>
-<script src="../site/main.js?v=597c6502"></script>
+<script src="../site/main.js?v=b53c1cad"></script>
 </body>
 </html>

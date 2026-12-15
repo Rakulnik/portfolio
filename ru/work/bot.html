@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Бот онлайн-записи — кейс | Вадим Владов</title>
+<meta name="description" content="Бот заменяет администратора на телефоне: клиент сам выбирает услугу, мастера и свободное время, а владелец видит расписание и статистику прямо в Telegram.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Бот онлайн-записи — кейс | Вадим Владов">
+<meta property="og:description" content="Бот заменяет администратора на телефоне: клиент сам выбирает услугу, мастера и свободное время, а владелец видит расписание и статистику прямо в Telegram.">
+<meta property="og:image" content="https://rakulnik.github.io/portfolio/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0c11">
+<link rel="alternate" hreflang="ru" href="https://rakulnik.github.io/portfolio/ru/work/bot.html">
+<link rel="alternate" hreflang="en" href="https://rakulnik.github.io/portfolio/work/bot.html">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../site/style.css?v=20731f6f">
+<script>if (sessionStorage.getItem("curtain")) document.documentElement.classList.add("arrive");</script>
+</head>
+<body>
+<header id="header">
+  <div class="wrap bar">
+
+    <nav>
+      <button class="burger" id="burger" aria-label="Меню" aria-expanded="false">☰</button>
+      <ul id="menu">
+        <li><a href="../index.html#works"><small>01</small>// работы</a></li>
+        <li><a href="../index.html#process"><small>02</small>// как работаю</a></li>
+        <li><a href="../index.html#services"><small>03</small>// услуги</a></li>
+        <li><a href="../index.html#contact"><small>04</small>// контакты</a></li>
+        <li><a href="../../work/bot.html" hreflang="en" lang="en"><small>en</small>// english</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="case-hero">
+    <div class="wrap">
+      <a class="back" href="../index.html#works" data-curtain="Все работы">← все работы</a>
+      <p class="label">Кейс 01 / 05 &nbsp;<span>// telegram-бот</span></p>
+      <h1 class="case-title"><span class="ln"><span>Бот</span></span><span class="ln"><span>онлайн-записи</span></span></h1>
+      <p class="case-lead reveal">Бот заменяет администратора на телефоне: клиент сам выбирает услугу, мастера и свободное время, а владелец видит расписание и статистику прямо в Telegram.</p>
+      <div class="case-actions reveal">
+        <a class="btn accent magnetic" data-code="02-telegram-bot"><span>Код и описание ↗</span></a>
+        <a class="btn magnetic" data-telegram href="#"><span>Хочу такой же</span></a>
+      </div>
+      <div class="case-meta reveal"><div>Тип<b>Telegram-бот</b></div><div>Стек<b>Python, aiogram 3, SQLite</b></div><div>Для кого<b>Салоны, барбершопы, студии</b></div><div>Статус<b>Демо, готов к запуску</b></div></div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <figure class="case-cover reveal">
+      <div class="frame"><img src="../../assets/video/bot-poster.webp" data-anim="../../assets/video/bot.webp" alt="Бот онлайн-записи — запись работы" width="960" height="660"></div>
+      <figcaption class="fiction">* Барбершоп «Лезвие» вымышленный — это демо-проект для портфолио.</figcaption>
+    </figure>
+
+    <div class="case-body" style="margin-top:40px">
+      <div class="case-row reveal"><h2><small>01 /</small>Задача</h2><div><p>Небольшой салон принимает записи по телефону и в мессенджерах вручную. Администратор тратит часы на переписку, случаются накладки по времени, клиенты забывают о визите.</p></div></div>
+      <div class="case-row reveal"><h2><small>02 /</small>Решение</h2><div class="feat"><div><b>Запись в 5 нажатий</b><span>Услуга → мастер → день → время → телефон. Кнопка «Назад» на каждом шаге.</span></div><div><b>Только свободное время</b><span>Учитывается длительность услуги и занятость каждого мастера. Можно выбрать «любой свободный».</span></div><div><b>Без двойных записей</b><span>Проверка внутри транзакции базы данных: два клиента не займут одно окно.</span></div><div><b>Напоминание за 2 часа</b><span>Клиент получает напоминание и может отменить запись в одно нажатие.</span></div><div><b>Панель владельца</b><span>Расписание на сегодня и завтра, статистика за месяц, выгрузка записей в Excel.</span></div><div><b>Рассылка</b><span>Сообщение всем клиентам с предпросмотром и с учётом лимитов Telegram.</span></div></div></div>
+      <div class="case-row reveal"><h2><small>03 /</small>Как устроено</h2><div><p>Расчёт свободного времени — отдельные чистые функции, работа с базой — отдельный слой, клиентская часть и админ-панель — разные модули. Админ-панель доступна только Telegram ID из настроек. Сценарии покрыты автотестами, включая полный диалог записи без подключения к Telegram.</p><div class="chips"><span>Python 3.11+</span><span>aiogram 3</span><span>FSM</span><span>SQLite</span><span>openpyxl</span><span>pytest</span></div></div></div>
+      <div class="case-row reveal"><h2><small>04 /</small>В цифрах</h2><div class="nums"><div><b>~30 с</b><span>занимает запись у клиента</span></div><div><b>16</b><span>автотестов, включая сквозной сценарий</span></div><div><b>2 ч</b><span>до визита приходит напоминание</span></div></div></div>
+      <div class="case-row reveal"><h2><small>05 /</small>Скриншот</h2><figure class="shot"><img src="../../assets/bot.webp" alt="Бот онлайн-записи — общий вид" loading="lazy"></figure></div>
+    </div>
+  </div>
+
+  <a class="next-case" href="miniapp.html" data-curtain="Магазин в Telegram">
+    <small>следующий проект</small>
+    <strong>Магазин в Telegram</strong>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <p class="label reveal">04. <span>// контакты</span></p>
+      <p class="big reveal">Давайте<br>поработаем</p>
+      <p class="case-lead reveal">Опишите задачу в паре предложений — отвечу в течение дня, задам вопросы и назову цену и срок. Оценка бесплатная.</p>
+      <div class="contact-row reveal">
+        <hr>
+        <a class="round magnetic" data-telegram href="#">Написать</a>
+      </div>
+      <div class="pills reveal">
+        <a class="btn magnetic" data-telegram href="#"><span>Telegram</span></a>
+        <a class="btn magnetic" data-email href="#"><span>Почта</span></a>
+        <a class="btn magnetic" data-github href="#"><span>GitHub</span></a>
+      </div>
+      <footer>
+        <div>ВЕРСИЯ<b>2026 ©</b></div>
+        <div>МЕСТНОЕ ВРЕМЯ<b id="clock" data-tz-label="Прага">--:--</b></div>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<script src="../../site/config.js?v=b02ff71a"></script>
+<script src="../../site/main.js?v=b53c1cad"></script>
+</body>
+</html>

@@ -96,11 +96,20 @@ nav a:hover::after { transform: scaleX(1); transform-origin: left; }
 .magnetic { transition: transform .35s cubic-bezier(.2,.8,.2,1); will-change: transform; }
 
 /* ---------- бегущая строка ---------- */
-.marquee { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; padding: 26px 0; background: var(--bg); }
-.track { display: flex; width: max-content; will-change: transform; }
-.track span { font-size: clamp(40px, 6vw, 92px); font-weight: 700; letter-spacing: -.03em; white-space: nowrap; padding-right: .5em; }
-.track span:nth-child(odd) { color: transparent; -webkit-text-stroke: 1px rgba(238,241,246,.5); }
-.track em { color: var(--accent); font-style: normal; }
+.ribbons { position: relative; height: clamp(190px, 22vw, 300px); overflow: hidden; perspective: 1100px; perspective-origin: 50% 40%; }
+.ribbon { position: absolute; left: -10%; width: 120%; top: 50%; overflow: hidden; }
+.ribbon .track { display: flex; width: max-content; will-change: transform; }
+.ribbon span { display: inline-flex; align-items: center; gap: .7em; padding: 0 .7em; white-space: nowrap; font-family: var(--sans); font-weight: 800; font-size: clamp(20px, 2.7vw, 40px); letter-spacing: -.01em; text-transform: uppercase; }
+.r1 { z-index: 2; padding: 18px 0; color: #12141a; background: linear-gradient(100deg, var(--accent) 0%, var(--accent2) 50%, var(--accent) 100%);
+      transform: translateY(-50%) rotateX(14deg) rotateZ(-5deg); box-shadow: 0 30px 60px -20px rgba(255,138,61,.45), inset 0 1px 0 rgba(255,255,255,.45), inset 0 -2px 0 rgba(0,0,0,.18); }
+.r2 { z-index: 1; padding: 16px 0; color: var(--text); background: linear-gradient(180deg, #171b25, #0e1118); border-block: 1px solid rgba(255,255,255,.1);
+      transform: translateY(-50%) rotateX(-16deg) rotateZ(5deg); box-shadow: 0 30px 60px -25px rgba(0,0,0,.9); }
+.r2 span { font-family: var(--mono); font-weight: 700; font-size: clamp(16px, 2vw, 28px); letter-spacing: .02em; text-transform: none; }
+.ribbon .star { width: .62em; height: .62em; fill: currentColor; opacity: .85; }
+.r2 .dot { width: .38em; height: .38em; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 14px var(--cyan); }
+.ribbons::before, .ribbons::after { content: ""; position: absolute; top: 0; bottom: 0; width: 12%; z-index: 3; pointer-events: none; }
+.ribbons::before { left: 0; background: linear-gradient(90deg, var(--bg), transparent); }
+.ribbons::after { right: 0; background: linear-gradient(-90deg, var(--bg), transparent); }
 
 /* ---------- секции ---------- */
 section { padding: 140px 0; position: relative; }
@@ -344,3 +353,4 @@ html.arrive::after { content: ""; position: fixed; inset: 0; background: #050608
 @media (max-width: 900px) { .bio-points { grid-template-columns: 1fr; } .bio p { font-size: 16px; } }
 .skills-label { margin: 26px 0 4px; font-family: var(--mono); font-size: 13px; letter-spacing: .04em; color: var(--muted); }
 .chips.skills span { color: #c3c9d6; }
+@media (max-width: 700px) { .ribbons { height: 230px; } .r1 { transform: translateY(-50%) rotateX(14deg) rotateZ(-11deg); } .r2 { transform: translateY(-50%) rotateX(-16deg) rotateZ(11deg); } .ribbon { left: -30%; width: 160%; } }
