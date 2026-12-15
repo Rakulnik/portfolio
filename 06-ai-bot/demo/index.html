@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI clinic assistant — live demo</title>
+<meta name="description" content="Demo of an AI assistant for a dental clinic in Telegram: answers in any language, books appointments, hands urgent cases to staff.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">🦷</span><div><b>MintSmile</b><small>AI assistant · live demo</small></div></div>
+  <p class="note">Scripted demo — no real AI calls here. The real bot answers with Claude in Telegram. <a href="https://github.com/Rakulnik/portfolio/tree/main/06-ai-bot" target="_blank" rel="noopener">Source code ↗</a></p>
+</header>
+
+<main class="stage">
+  <section class="phone" aria-label="Telegram chat with the clinic assistant">
+    <div class="tg-head">
+      <span class="ava">M</span>
+      <div><b>MintSmile Assistant</b><small id="status">bot · online</small></div>
+    </div>
+    <div class="chat" id="chat" aria-live="polite"></div>
+    <div class="chips" id="chips"></div>
+    <form class="input" id="form" autocomplete="off">
+      <input id="text" placeholder="Message… (try any language)" aria-label="Your message">
+      <button aria-label="Send">➤</button>
+    </form>
+  </section>
+
+  <aside class="side">
+    <section class="card hood">
+      <h2><span class="pulse"></span>Under the hood</h2>
+      <ol class="steps" id="steps"><li class="muted">Pick a scenario below the chat — each step the AI takes will appear here.</li></ol>
+    </section>
+    <section class="card owner">
+      <h2>🔔 Clinic staff · Telegram</h2>
+      <div id="alerts" class="alerts"><p class="muted">Booking and urgent-case notifications land here.</p></div>
+      <table class="book"><thead><tr><th>Time</th><th>Service</th><th>Client</th></tr></thead><tbody id="rows"></tbody></table>
+    </section>
+  </aside>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

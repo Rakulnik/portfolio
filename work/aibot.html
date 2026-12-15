@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI assistant for a clinic — case study | Vadim Vladov</title>
+<meta name="description" content="An AI Telegram bot that works like a friendly receptionist: it answers in any language using only the clinic’s information, books into the real schedule and hands urgent or unusual questions to people.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI assistant for a clinic — case study | Vadim Vladov">
+<meta property="og:description" content="An AI Telegram bot that works like a friendly receptionist: it answers in any language using only the clinic’s information, books into the real schedule and hands urgent or unusual questions to people.">
+<meta property="og:image" content="https://rakulnik.github.io/portfolio/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0c11">
+<link rel="alternate" hreflang="ru" href="https://rakulnik.github.io/portfolio/ru/work/aibot.html">
+<link rel="alternate" hreflang="en" href="https://rakulnik.github.io/portfolio/work/aibot.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site/style.css?v=20731f6f">
+<script>if (sessionStorage.getItem("curtain")) document.documentElement.classList.add("arrive");</script>
+</head>
+<body>
+<header id="header">
+  <div class="wrap bar">
+
+    <nav>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+      <ul id="menu">
+        <li><a href="../index.html#works"><small>01</small>// work</a></li>
+        <li><a href="../index.html#process"><small>02</small>// process</a></li>
+        <li><a href="../index.html#services"><small>03</small>// services</a></li>
+        <li><a href="../index.html#contact"><small>04</small>// contact</a></li>
+        <li><a href="../ru/work/aibot.html" hreflang="ru" lang="ru"><small>ru</small>// русский</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="case-hero">
+    <div class="wrap">
+      <a class="back" href="../index.html#works" data-curtain="All work">← all work</a>
+      <p class="label">Case 01 / 06 &nbsp;<span>// ai chatbot</span></p>
+      <h1 class="case-title"><span class="ln"><span>AI assistant</span></span><span class="ln"><span>for a clinic</span></span></h1>
+      <p class="case-lead reveal">An AI Telegram bot that works like a friendly receptionist: it answers in any language using only the clinic’s information, books into the real schedule and hands urgent or unusual questions to people.</p>
+      <div class="case-actions reveal">
+        <a class="btn accent magnetic" href="../06-ai-bot/demo/index.html" target="_blank" rel="noopener"><span>Open demo ↗</span></a>
+        <a class="btn magnetic" data-code="06-ai-bot"><span>Code ↗</span></a>
+        <a class="btn magnetic" data-telegram href="#"><span>I want the same</span></a>
+      </div>
+      <div class="case-meta reveal"><div>Type<b>AI Telegram bot</b></div><div>Stack<b>Python, Claude API, aiogram 3, SQLite</b></div><div>For<b>Clinics, salons, services, shops</b></div><div>Demo<b>Opens in a browser</b></div></div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <figure class="case-cover reveal">
+      <div class="frame"><img src="../assets/video/aibot-poster.webp" data-anim="../assets/video/aibot.webp" alt="AI assistant for a clinic — screen recording" width="960" height="660"></div>
+      <figcaption class="fiction">* The MintSmile clinic is fictional. In the web demo the conversations are scripted; the real bot answers through the Claude API.</figcaption>
+    </figure>
+
+    <div class="case-body" style="margin-top:40px">
+      <div class="case-row reveal"><h2><small>01 /</small>Task</h2><div><p>A clinic gets dozens of identical questions a day: prices, opening hours, booking, insurance. Clients write in Czech, English and Russian, and the receptionist can’t keep up, especially in the evening.</p></div></div>
+      <div class="case-row reveal"><h2><small>02 /</small>Solution</h2><div class="feat"><div><b>Any language</b><span>Replies in the client’s language. The knowledge base is one file — no translations needed.</span></div><div><b>No made-up answers</b><span>Answers only from the clinic’s knowledge base. If it isn’t there, it asks a colleague.</span></div><div><b>Books into the schedule</b><span>Checks real free slots, confirms the details and books only after the client says yes.</span></div><div><b>Urgent cases</b><span>Pain, swelling, complaints — an instant 🚨 notification to the staff.</span></div><div><b>Staff notifications</b><span>Every booking and every “needs a person” question lands in the staff’s Telegram.</span></div><div><b>Reliable</b><span>A limit on AI steps, a fallback model on refusals, clear messages when the network fails.</span></div></div></div>
+      <div class="case-row reveal"><h2><small>03 /</small>How it works</h2><div><p>The conversation runs on the Claude Messages API with three tools: free slots, booking and hand-off to a person. The tools are plain Python functions over SQLite with strict JSON schemas, so the AI can only do what they allow. The knowledge base is cached between messages to keep answers cheap. Tests with a fake client cover the full booking dialog, the urgent hand-off, a model refusal and double-booking protection.</p><div class="chips"><span>Python</span><span>Claude API</span><span>tool use</span><span>aiogram 3</span><span>SQLite</span><span>pytest</span></div></div></div>
+      <div class="case-row reveal"><h2><small>04 /</small>In numbers</h2><div class="nums"><div><b>3</b><span>languages in the demo: EN, CZ, RU</span></div><div><b>3</b><span>tools: slots, booking, hand-off</span></div><div><b>8</b><span>automated tests, no network</span></div></div></div>
+      <div class="case-row reveal"><h2><small>05 /</small>Screenshot</h2><figure class="shot"><img src="../assets/aibot.webp" alt="AI assistant for a clinic — overview" loading="lazy"></figure></div>
+    </div>
+  </div>
+
+  <a class="next-case" href="bot.html" data-curtain="Online booking bot">
+    <small>next project</small>
+    <strong>Online booking bot</strong>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <p class="label reveal">04. <span>// contact</span></p>
+      <p class="big reveal">Let’s<br>work together</p>
+      <p class="case-lead reveal">Describe your task in a couple of sentences — I’ll reply within a day, ask questions and give you a price and a deadline. The estimate is free.</p>
+      <div class="contact-row reveal">
+        <hr>
+        <a class="round magnetic" data-telegram href="#">Message</a>
+      </div>
+      <div class="pills reveal">
+        <a class="btn magnetic" data-telegram href="#"><span>Telegram</span></a>
+        <a class="btn magnetic" data-email href="#"><span>Email</span></a>
+        <a class="btn magnetic" data-github href="#"><span>GitHub</span></a>
+      </div>
+      <footer>
+        <div>VERSION<b>2026 ©</b></div>
+        <div>LOCAL TIME<b id="clock" data-tz-label="Prague">--:--</b></div>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<script src="../site/config.js?v=b02ff71a"></script>
+<script src="../site/main.js?v=b53c1cad"></script>
+</body>
+</html>

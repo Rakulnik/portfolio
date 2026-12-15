@@ -146,6 +146,24 @@ def scripts(page):
 # Ссылки на демо в actions записаны относительно папки work/ русской версии ("../…");
 # для английской версии они пересчитываются в build_case.
 CASES_RU = [
+    dict(slug="aibot", code="06-ai-bot", kind="ИИ-бот", title=["ИИ-ассистент", "для клиники"], card="ИИ-ассистент для клиники",
+         stack_short="Claude API · aiogram",
+         card_desc="Отвечает клиентам на их языке, записывает на приём и сразу передаёт срочные случаи администратору.",
+         lead="Telegram-бот на ИИ работает как вежливый администратор: отвечает на любом языке только по информации клиники, записывает в реальное расписание и передаёт людям срочные и необычные вопросы.",
+         meta=[("Тип", "ИИ-бот в Telegram"), ("Стек", "Python, Claude API, aiogram 3, SQLite"), ("Для кого", "Клиники, салоны, сервисы, магазины"), ("Демо", "Открывается в браузере")],
+         actions=[("Открыть демо ↗", 'href="../06-ai-bot/demo/index.html" target="_blank" rel="noopener"', "btn accent"), ("Код ↗", 'data-code="06-ai-bot"', "btn")],
+         live="живое демо",
+         fiction="Клиника MintSmile вымышленная. В веб-демо диалоги заранее подготовлены, а настоящий бот отвечает через Claude API.",
+         task="Клиника получает десятки одинаковых вопросов в день: цены, часы работы, запись, страховка. Клиенты пишут на чешском, английском и русском, а администратор не успевает отвечать, особенно вечером.",
+         features=[("Любой язык", "Отвечает на языке клиента. База знаний — один файл, переводить её не нужно."),
+                   ("Без выдумок", "Отвечает только по базе знаний клиники. Чего там нет — честно передаёт коллеге."),
+                   ("Запись в расписание", "Проверяет реально свободное время, уточняет данные и записывает только после подтверждения."),
+                   ("Срочные случаи", "Боль, отёк, жалобы — мгновенное уведомление администратору с пометкой 🚨."),
+                   ("Уведомления персоналу", "Каждая запись и каждый вопрос «для человека» приходят сотрудникам в Telegram."),
+                   ("Надёжность", "Ограничение шагов ИИ, запасная модель при отказе, понятные сообщения при сбое сети.")],
+         chips=["Python", "Claude API", "tool use", "aiogram 3", "SQLite", "pytest"],
+         tech="Диалог идёт через Claude Messages API с тремя инструментами: свободные окна, запись, передача человеку. Инструменты — обычные функции на Python поверх SQLite со строгими JSON-схемами, поэтому ИИ может сделать только то, что разрешено. База знаний кэшируется между сообщениями, чтобы ответы были дешевле. Тесты с подменённым клиентом проверяют запись целиком, срочную передачу, отказ модели и защиту от двойной записи.",
+         nums=[("3", "языка в демо: EN, CZ, RU"), ("3", "инструмента: окна, запись, передача"), ("8", "автотестов без сети")]),
     dict(slug="bot", code="02-telegram-bot", kind="Telegram-бот", title=["Бот", "онлайн-записи"], card="Бот онлайн-записи",
          stack_short="aiogram · SQLite",
          card_desc="Клиенты записываются сами 24/7, получают напоминания, а владелец видит расписание и статистику.",
@@ -242,6 +260,24 @@ CASES_RU = [
 RU_UI_NOTE = " The demo interface is in Russian; I build in English, Czech or Russian."
 
 CASES_EN = [
+    dict(slug="aibot", code="06-ai-bot", kind="AI chatbot", title=["AI assistant", "for a clinic"], card="AI assistant for a clinic",
+         stack_short="Claude API · aiogram",
+         card_desc="Answers clients in their own language, books appointments and passes urgent cases to the staff right away.",
+         lead="An AI Telegram bot that works like a friendly receptionist: it answers in any language using only the clinic’s information, books into the real schedule and hands urgent or unusual questions to people.",
+         meta=[("Type", "AI Telegram bot"), ("Stack", "Python, Claude API, aiogram 3, SQLite"), ("For", "Clinics, salons, services, shops"), ("Demo", "Opens in a browser")],
+         actions=[("Open demo ↗", 'href="../06-ai-bot/demo/index.html" target="_blank" rel="noopener"', "btn accent"), ("Code ↗", 'data-code="06-ai-bot"', "btn")],
+         live="live demo",
+         fiction="The MintSmile clinic is fictional. In the web demo the conversations are scripted; the real bot answers through the Claude API.",
+         task="A clinic gets dozens of identical questions a day: prices, opening hours, booking, insurance. Clients write in Czech, English and Russian, and the receptionist can’t keep up, especially in the evening.",
+         features=[("Any language", "Replies in the client’s language. The knowledge base is one file — no translations needed."),
+                   ("No made-up answers", "Answers only from the clinic’s knowledge base. If it isn’t there, it asks a colleague."),
+                   ("Books into the schedule", "Checks real free slots, confirms the details and books only after the client says yes."),
+                   ("Urgent cases", "Pain, swelling, complaints — an instant 🚨 notification to the staff."),
+                   ("Staff notifications", "Every booking and every “needs a person” question lands in the staff’s Telegram."),
+                   ("Reliable", "A limit on AI steps, a fallback model on refusals, clear messages when the network fails.")],
+         chips=["Python", "Claude API", "tool use", "aiogram 3", "SQLite", "pytest"],
+         tech="The conversation runs on the Claude Messages API with three tools: free slots, booking and hand-off to a person. The tools are plain Python functions over SQLite with strict JSON schemas, so the AI can only do what they allow. The knowledge base is cached between messages to keep answers cheap. Tests with a fake client cover the full booking dialog, the urgent hand-off, a model refusal and double-booking protection.",
+         nums=[("3", "languages in the demo: EN, CZ, RU"), ("3", "tools: slots, booking, hand-off"), ("8", "automated tests, no network")]),
     dict(slug="bot", code="02-telegram-bot", kind="Telegram bot", title=["Online", "booking bot"], card="Online booking bot",
          stack_short="aiogram · SQLite",
          card_desc="Clients book 24/7 on their own and get reminders, while the owner sees the schedule and the stats.",
@@ -354,6 +390,7 @@ def work_card(c, i):
 PACKAGES = {
     "ru": [
         ("Бот-визитка", "от 4 000 ₽", "2–3 дня", ["меню и ответы на частые вопросы", "приём заявок владельцу", "контакты и цены"], False),
+        ("ИИ-бот для бизнеса", "от 15 000 ₽", "5–10 дней", ["отвечает по вашей информации", "на любом языке", "запись и передача сотруднику"], False),
         ("Бот с записью или каталогом", "от 10 000 ₽", "5–7 дней", ["запись или заказы", "админ-панель", "напоминания и рассылки", "выгрузка в Excel"], True),
         ("Лендинг с заявками", "от 7 000 ₽", "3–7 дней", ["адаптив под телефоны", "калькулятор или квиз", "заявки в Telegram"], False),
         ("Парсер и мониторинг", "от 2 000 ₽", "1–3 дня", ["Excel / Google Таблицы", "ежедневная проверка цен", "уведомления в Telegram"], False),
@@ -362,6 +399,7 @@ PACKAGES = {
     ],
     "en": [
         ("Info bot", "from $30", "2–3 days", ["menu and answers to FAQs", "requests sent to the owner", "contacts and prices"], False),
+        ("AI chatbot for your business", "from $150", "5–10 days", ["answers from your own information", "in any language", "bookings and hand-off to staff"], False),
         ("Booking or catalog bot", "from $90", "5–7 days", ["bookings or orders", "admin panel", "reminders and broadcasts", "Excel export"], True),
         ("Landing page with leads", "from $70", "3–7 days", ["mobile-friendly", "calculator or quiz", "leads sent to Telegram"], False),
         ("Scraper and monitoring", "from $25", "1–3 days", ["Excel / Google Sheets", "daily price checks", "Telegram alerts"], False),
