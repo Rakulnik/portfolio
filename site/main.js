@@ -90,11 +90,12 @@
 
   /* ---------- параллакс 3D-сцены ---------- */
   const hero = $(".hero");
-  if (hero && fine && !reduce) hero.addEventListener("mousemove", e => {
+  const perFrame = fn => { let raf = 0, ev; return e => { ev = e; if (!raf) raf = requestAnimationFrame(() => { raf = 0; fn(ev); }); }; };
+  if (hero && fine && !reduce) hero.addEventListener("mousemove", perFrame(e => {
     const r = hero.getBoundingClientRect();
     hero.style.setProperty("--mx", ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
     hero.style.setProperty("--my", ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
-  });
+  }));
 
   /* ---------- магнитные кнопки ---------- */
   if (fine && !reduce) $$(".magnetic").forEach(el => {
@@ -107,11 +108,11 @@
 
   /* ---------- 3D-наклон и блик ---------- */
   if (fine && !reduce) $$(".tilt").forEach(el => {
-    el.addEventListener("mousemove", e => {
+    el.addEventListener("mousemove", perFrame(e => {
       const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
       el.style.transform = `perspective(900px) rotateX(${(0.5 - y) * 6}deg) rotateY(${(x - 0.5) * 8}deg)`;
       el.style.setProperty("--gx", x * 100 + "%"); el.style.setProperty("--gy", y * 100 + "%");
-    });
+    }));
     el.addEventListener("mouseleave", () => (el.style.transform = ""));
   });
 
@@ -139,30 +140,50 @@
     }
   }
 
-  /* ---------- 3D-ленты: едут навстречу, ускоряются и разворачиваются при прокрутке ---------- */
-  const tracks = [...document.querySelectorAll(".ribbon .track")];
-  if (tracks.length) {
-    const st = tracks.map(t => { t.innerHTML = t.innerHTML.repeat(4); return { t, x: 0, dir: +t.dataset.dir || -1 }; });
-    let flip = 1, boost = 0, lastY = scrollY;
+  /* ---------- 3D-ленты: едут навстречу, ускоряются и разворачиваются при прокрутке ----------
+     Движение — анимация браузера (Web Animations API): её крутит видеокарта, скрипт в каждом кадре не работает. */
+  const tracks = $$(".ribbon .track");
+  const ribbons = $(".ribbons");
+  if (tracks.length && !reduce) {
+    tracks.forEach(t => (t.innerHTML = t.innerHTML.repeat(4)));
+    let anims = [], flip = 1, boost = 0, lastY = scrollY, raf = 0, visible = true;
+    const BASE = 0.7 * 60;                      // px в секунду без прокрутки
+    const build = () => {
+      const keep = anims.map(a => a.currentTime);
+      anims.forEach(a => a.cancel());
+      anims = tracks.map((t, i) => {
+        const q = t.scrollWidth / 4, dir = +t.dataset.dir || -1;
+        const kf = dir < 0 ? [{ transform: "translate3d(0,0,0)" }, { transform: `translate3d(${-q}px,0,0)` }]
+                           : [{ transform: `translate3d(${-q}px,0,0)` }, { transform: "translate3d(0,0,0)" }];
+        const a = t.animate(kf, { duration: (q / BASE) * 1000, iterations: Infinity });
+        a.currentTime = keep[i] || 1e8;          // далеко от нуля — можно крутить и назад
+        if (!visible) a.pause();
+        return a;
+      });
+    };
+    const rate = () => anims.forEach(a => (a.playbackRate = flip * (1 + boost / 0.7)));
+    const decay = () => {
+      boost *= 0.94; rate();
+      raf = boost > 0.02 ? requestAnimationFrame(decay) : 0;
+      if (!raf) { boost = 0; rate(); }
+    };
     addEventListener("scroll", () => {
       const d = scrollY - lastY; lastY = scrollY;
       if (d) flip = d > 0 ? 1 : -1;
       boost = Math.min(boost + Math.abs(d) * 0.04, 6);
+      if (visible && !raf) raf = requestAnimationFrame(decay);
     }, { passive: true });
-    (function loop() {
-      if (!reduce) {
-        boost *= 0.94;
-        st.forEach(s => {
-          const quarter = s.t.scrollWidth / 4;
-          s.x += s.dir * flip * (0.7 + boost);
-          if (s.x <= -quarter) s.x += quarter;
-          if (s.x > 0) s.x -= quarter;
-          s.t.style.transform = `translate3d(${s.x}px,0,0)`;
-        });
-      }
-      requestAnimationFrame(loop);
-    })();
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      anims.forEach(a => (visible ? a.play() : a.pause()));
+    }).observe(ribbons);
+    build();
+    document.fonts && document.fonts.ready.then(build);   // ширина лент меняется, когда догружается шрифт
+    let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(build, 200); });
   }
+
+  /* ---------- 3D-сцена в первом экране замирает, когда её не видно ---------- */
+  if (hero) new IntersectionObserver(([e]) => hero.classList.toggle("off", !e.isIntersecting)).observe(hero);
 
   /* ---------- шапка и мобильное меню ---------- */
   const header = $("#header"), burger = $("#burger"), menu = $("#menu");

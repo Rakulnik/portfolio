@@ -76,9 +76,8 @@ def head(title, desc, page, extra=""):
 <link rel="alternate" hreflang="en" href="{en_url}">
 <link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{root}assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" href="{root}site/fonts/manrope-{"cyrillic" if LANG == "ru" else "latin"}.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{root}site/fonts/jetbrains-mono-{"cyrillic" if LANG == "ru" else "latin"}.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{root}site/style.css?v={ver('site/style.css')}">
 <script>if (sessionStorage.getItem("curtain")) document.documentElement.classList.add("arrive");</script>{extra}
 </head>
@@ -91,8 +90,9 @@ def header(page):
     items = [("01", tr("работы", "work"), "#works"), ("02", tr("как работаю", "process"), "#process"),
              ("03", tr("услуги", "services"), "#services"), ("04", tr("контакты", "contact"), "#contact")]
     lis = [f'        <li><a href="{p}{h}"><small>{n}</small>// {t}</a></li>' for n, t, h in items]
-    other = "ru" if LANG == "en" else "en"
-    lis.append(f'        <li><a href="{alt_href(page)}" hreflang="{other}" lang="{other}"><small>{other}</small>// {tr("english", "русский")}</a></li>')
+    other = "en"
+    if LANG == "ru":   # в английской версии переключателя нет — только на русской есть путь обратно
+        lis.append(f'        <li><a href="{alt_href(page)}" hreflang="{other}" lang="{other}"><small>{other}</small>// {tr("english", "русский")}</a></li>')
     lis = "\n".join(lis)
     return f"""<header id="header">
   <div class="wrap bar">
