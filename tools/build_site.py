@@ -424,10 +424,10 @@ def build_index():
              f"""          <p>Hi! I’m {first}, a software developer. I graduated from a university in the Czech Republic with a degree in Information Systems. I’ve been programming since school, took part in programming olympiads and won them.</p>
           <p>I build Telegram bots, websites and tools that take routine work off your hands: they take orders and requests, collect data, do the calculations and send you reports. I dig into your task, agree on the price and deadline before I start, show progress every 1–2 days and deliver everything with clear instructions.</p>""")
     langs = ["Python", "C#", "C++", "JavaScript", "SQL", "HTML / CSS"]
-    skills = tr(["Telegram-боты", "парсинг данных", "автоматизация", "базы данных и их администрирование", "анализ данных и статистика",
-                 "анализ и проектирование информационных систем", "алгоритмы и структуры данных", "компьютерные сети", "безопасность в IT"],
-                ["Telegram bots", "web scraping", "automation", "database design and administration", "data analysis and statistics",
-                 "information systems analysis and design", "algorithms and data structures", "computer networks", "IT security"])
+    skills = tr(["Telegram-боты", "боты с ИИ (ChatGPT, Claude)", "программы для Windows на C#", "автоматизация на Python",
+                 "парсинг данных", "исправление ошибок в коде", "базы данных SQL"],
+                ["Telegram bots", "AI chatbots (ChatGPT, Claude)", "Windows desktop apps in C#", "Python automation",
+                 "web scraping", "bug fixing", "SQL databases"])
     chips_l = "".join(f"<span>{escape(x)}</span>" for x in langs)
     chips_s = "".join(f"<span>{escape(x)}</span>" for x in skills)
     skills = f"""        <p class="skills-label">// {tr("языки", "languages")}</p>
