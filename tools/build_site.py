@@ -103,6 +103,20 @@ def header(page):
 """
 
 
+FIVERR_GIGS = [
+    ("Telegram bot", "https://www.fiverr.com/s/vb86o8D"),
+    ("AI chatbot", "https://www.fiverr.com/s/K3k9X0V"),
+    ("Web scraping", "https://www.fiverr.com/s/P4mDdXA"),
+    ("Python automation", "https://www.fiverr.com/s/WeoX0BQ"),
+]
+
+
+def fiverr_gigs():
+    """Кнопки-ссылки на gig'и Fiverr."""
+    return "\n".join(f'          <a class="btn magnetic" href="{u}" target="_blank" rel="noopener"><span>{escape(t)} →</span></a>'
+                     for t, u in FIVERR_GIGS)
+
+
 def contact():
     return f"""  <section class="contact" id="contact">
     <div class="wrap">
@@ -117,6 +131,7 @@ def contact():
       <div class="pills reveal">
         <a class="btn magnetic" data-telegram href="#"><span>Telegram</span></a>
         <a class="btn magnetic" data-email href="#"><span>{tr("Почта", "Email")}</span></a>
+        <a class="btn magnetic" data-fiverr href="#"><span>Fiverr</span></a>
         <a class="btn magnetic" data-github href="#"><span>GitHub</span></a>
       </div>
       <footer>
@@ -559,6 +574,12 @@ def build_index():
 {chr(10).join(pk)}
       </div>
       <p class="note reveal">// {tr("цены — ориентир для типовых задач; точную назову после обсуждения", "prices are a guide for typical tasks; I’ll give an exact quote after a short chat")}</p>
+      <div class="fiverr reveal">
+        <p class="fiverr-lead">{tr("Хотите защищённую оплату? Закажите через Fiverr — деньги придут мне только после того, как вы примете работу:", "Prefer a protected payment? Order on Fiverr — I get paid only after you accept the work:")}</p>
+        <div class="pills">
+{fiverr_gigs()}
+        </div>
+      </div>
     </div>
   </section>
 

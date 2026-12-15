@@ -364,3 +364,8 @@ html.arrive::after { content: ""; position: fixed; inset: 0; background: #050608
 
 /* сцены вне экрана не анимируем — экономия процессора и батареи */
 .hero.off *, .hero.off *::before, .hero.off *::after { animation-play-state: paused !important; }
+
+/* блок «заказать на Fiverr» под услугами */
+.fiverr { margin-top: 56px; }
+.fiverr-lead { color: var(--muted); max-width: 640px; margin: 0; }
+.fiverr .pills { margin-top: 20px; }

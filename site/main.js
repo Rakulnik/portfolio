@@ -13,6 +13,8 @@
   // нет почты в config.js — прячем кнопку «Почта»
   $$("[data-email]").forEach(a => { if (PROFILE.email) a.href = "mailto:" + PROFILE.email; else a.hidden = true; });
   $$("[data-github]").forEach(a => ext(a, PROFILE.github));
+  // нет ссылки на Fiverr в config.js — прячем кнопку
+  $$("[data-fiverr]").forEach(a => { if (PROFILE.fiverr) ext(a, PROFILE.fiverr); else a.hidden = true; });
   $$("[data-code]").forEach(a => ext(a, `${PROFILE.github}/tree/main/${a.dataset.code}`));
   $$("[data-name]").forEach(el => (el.textContent = PROFILE.name));
 
